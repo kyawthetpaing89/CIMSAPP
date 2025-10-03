@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg nav-bg bg-dark fixed-top no-print">
+  <div class="container-fluid header-menu">
+    <a class="navbar-brand">CIMS</a>
+
+    <!-- ✅ Left-Aligned Menu -->
+    <div class="navbar-nav">
+      <a
+        class="nav-link"
+        [routerLink]="['/movie/incomeentry']"
+        routerLinkActive="router-link-active"
+        >ငွေစာရင်း ဖြည့်ရန်</a
+      >
+    </div>
+    <div class="navbar-nav">
+      <a
+        class="nav-link"
+        [routerLink]="['/movie/showlist']"
+        routerLinkActive="router-link-active"
+        >ပြသမည့်ရုံများ ဖြည့်ရန်</a
+      >
+    </div>
+    <div class="navbar-nav">
+      <a
+        class="nav-link"
+        [routerLink]="['/report/moviereport']"
+        routerLinkActive="router-link-active"
+        >Print ထုတ်ရန်</a
+      >
+    </div>
+
+    <!-- ✅ Right-Aligned Menu -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown nav-right">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+          >
+            {{ userName }}
+          </a>
+          <ul class="dropdown-menu my-profile">
+            <li>
+              <a class="dropdown-item" (click)="onLogout()">Logout</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ✅ Main Content Area -->
+<div class="content">
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

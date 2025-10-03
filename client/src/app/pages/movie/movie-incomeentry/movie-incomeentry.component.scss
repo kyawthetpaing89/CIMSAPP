@@ -1,0 +1,94 @@
+.maxamount {
+  color: blue;
+  font-weight: bold;
+}
+
+.table-input :disabled {
+  background-color: azure !important;
+}
+
+.title1 {
+  background-color: #fedbdb;
+}
+
+.title2 {
+  background-color: #f9fbd9;
+}
+
+.title3 {
+  background-color: aliceblue;
+}
+
+.footer-row td {
+  background-color: #ffe8fd;
+  color: black;
+  font-weight: bold;
+}
+
+/* Make the table responsive and add scroll to the body */
+.table-responsive {
+  overflow-x: auto; /* Scrollable horizontally */
+  overflow-y: auto; /* Scrollable vertically */
+  height: 722px; /* Adjust height for the scrollable body */
+  border: 1px solid #eeebeb;
+}
+
+#tblmovieincome {
+  font-size: 14px;
+}
+
+/* Apply to the thead */
+#tblmovieincome thead {
+  position: sticky;
+  top: 0px;
+  z-index: 1;
+}
+
+#tblmovieincome tfoot {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+}
+
+.first-col {
+  position: sticky;
+  left: 0;
+  width: 30px;
+  min-width: 30px;
+}
+
+.second-col {
+  position: sticky;
+  left: 30px;
+  width: 270px;
+  min-width: 270px;
+}
+
+.summary-col {
+  background-color: aliceblue;
+}
+
+.category-row td {
+  background-color: #e8ffce;
+  box-shadow: none;
+}
+
+.category-title {
+  position: sticky;
+  left: 0;
+  width: auto;
+  min-width: 260px;
+  font-size: 16px;
+  font-weight: bolder;
+  color: deeppink;
+}
+
+.td-income {
+  width: 120px;
+  min-width: 120px;
+}
+
+.dayilyincome {
+  color: blue;
+  font-weight: bold;
+}

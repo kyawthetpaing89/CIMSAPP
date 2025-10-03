@@ -1,0 +1,56 @@
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif !important;
+  background: #b9bcbb38;
+  //font-family: "Atkinson Hyperlegible Next", serif;
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-content {
+  font-family: Roboto, "Helvetica Neue", sans-serif !important;
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-title {
+  font-family: Roboto, "Helvetica Neue", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  color: blueviolet !important;
+}
+
+.mat-mdc-dialog-container .mat-mdc-button {
+  font-family: Roboto, "Helvetica Neue", sans-serif !important;
+}
+
+.content main {
+  margin-top: 60px;
+  padding: 10px;
+}
+
+.card-header {
+  background-color: cornflowerblue;
+  color: white;
+  padding: 10px;
+}
+
+.w70px {
+  width: 70px;
+}
+
+.w150px {
+  width: 150px;
+}
+
+@media print {
+  /* Hide the menu or layout component during printing */
+  .no-print {
+    display: none !important; /* Use !important to override other conflicting styles */
+  }
+
+  .content main {
+    margin-top: 0 !important; /* Reset margin-top for print */
+    padding: 0 !important; /* Reset padding for print */
+  }
+
+  body {
+    background-color: white;
+  }
+}

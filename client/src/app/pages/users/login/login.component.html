@@ -1,0 +1,42 @@
+<form class="form-login">
+  <div class="login-container">
+    <div class="login-form">
+      <div class="div-logo mb-3">
+        <img src="assets/images/logo.webp" />
+        <p>Cinema Income Tracker</p>
+      </div>
+      <div class="mb-3">
+        <label htmlFor="userID" class="form-label"> User ID </label>
+        <input
+          type="text"
+          [(ngModel)]="userid"
+          name="userid"
+          class="form-control"
+          id="userID"
+          maxLength="10"
+        />
+      </div>
+      <div class="mb-5">
+        <label htmlFor="password" class="form-label"> Password </label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          class="form-control"
+          id="password"
+          maxlength="20"
+        />
+      </div>
+      <div class="div-button">
+        <button
+          type="submit"
+          (click)="loginAction()"
+          class="btn btn-md btn-primary"
+          [disabled]="isSubmitting"
+        >
+          Log in
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

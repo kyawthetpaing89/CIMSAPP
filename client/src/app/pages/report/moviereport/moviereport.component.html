@@ -1,0 +1,625 @@
+<div class="card card-main">
+  <h5 class="card-header text-center">
+    <p>{{ this.selectedMovieName }} ရုပ်ရှင်ဇာတ်ကားကြီး</p>
+    <p class="mb-0">{{ getTitle2() }}</p>
+  </h5>
+  <div class="card-body">
+    <div id="divsearch" class="row no-print">
+      <div class="col-lg-12 col-xl-12">
+        <div class="row">
+          <div class="col-3 mb-1">
+            <label for="ddlmovie" class="form-label"
+              >ထုတ်မည့်ဖိုင် အမျိုးအစား</label
+            >
+            <select
+              id="ddlreporttype"
+              class="form-select form-select-sm"
+              (change)="onTypeChange($event)"
+            >
+              <option value="1">တစ်နေ့စာ ဝင်ငွေစာရင်း</option>
+              <option value="2">တစ်ပတ်စာ group</option>
+              <option value="3">တစ်ပတ်စာ ပြသမည့် ရုံစာရင်း</option>
+              <option value="4">Group အလိုက် ထုတ်ရန်</option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="ddlmovie" class="form-label">ရုပ်ရှင်ကား အမည်</label>
+            <select
+              id="ddlmovie"
+              class="form-select form-select-sm"
+              (change)="onMovieChange($event)"
+            >
+              <option *ngFor="let movie of movieList" [value]="movie.movieCD">
+                {{ movie.movieName }}
+              </option>
+            </select>
+          </div>
+          <div class="col-3" *ngIf="selectedType !== '4'">
+            <label for="ddlweekno" class="form-label">အပတ်စဉ်</label>
+            <select
+              id="ddlweekno"
+              class="form-select form-select-sm"
+              [(ngModel)]="selectedWeek"
+              (change)="onWeekChange($event)"
+            >
+              <option
+                *ngFor="let showplan of movieshowPlanList"
+                [value]="showplan.WeekNo"
+              >
+                {{ showplan.WeekNoText }}
+              </option>
+            </select>
+          </div>
+          <div class="col-3" *ngIf="selectedType === '1'">
+            <label for="ddlShowDate" class="form-label">နေ့စွဲ</label>
+            <select
+              id="ddlShowDate"
+              class="form-select form-select-sm"
+              [(ngModel)]="selectedDate"
+              (ngModelChange)="getincomeshowplan()"
+            >
+              <option *ngFor="let date of movieshowPlanDateList" [value]="date">
+                {{ date }}
+              </option>
+            </select>
+          </div>
+          <div class="col-3" [ngClass]="{ 'd-none': selectedType !== '4' }">
+            <label for="fromdate" class="form-label">နေ့စွဲ (မှ)</label>
+            <div class="input-group">
+              <input
+                [(ngModel)]="selectedFromDate"
+                id="fromdate"
+                type="text"
+                class="form-control form-control-sm text-center"
+                placeholder=""
+                autocomplete="off"
+                (change)="getincomebygroup()"
+              />
+            </div>
+          </div>
+
+          <div class="col-3" [ngClass]="{ 'd-none': selectedType !== '4' }">
+            <label for="todate" class="form-label">နေ့စွဲ (သို့)</label>
+            <div class="input-group">
+              <input
+                [(ngModel)]="selectedToDate"
+                id="todate"
+                type="text"
+                class="form-control form-control-sm text-center"
+                placeholder=""
+                autocomplete="off"
+                (change)="getincomebygroup()"
+              />
+            </div>
+          </div>
+
+          <div class="col-3" *ngIf="selectedType === '4'">
+            <label for="ddlgroup" class="form-label">Group</label>
+            <div class="input-group">
+              <select
+                id="ddlgroup"
+                class="form-select form-select-sm"
+                [(ngModel)]="selectedGroup"
+                (change)="getincomebygroup()"
+              >
+                <option *ngFor="let group of groupList" [value]="group.code">
+                  {{ group.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-4">
+          <div class="col-lg-12 col-xl-12 d-flex justify-content-center">
+            <button
+              id="btnprint"
+              class="btn btn-primary w150"
+              type="button"
+              (click)="printPage()"
+            >
+              Print ထုတ်ရန်
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr class="no-print" />
+    <div *ngIf="selectedType === '1'" id="divdaily" class="row mb-5">
+      <div class="manager-info mb5 d-flex justify-content-end">
+        <div class="text-left">
+          <p>
+            ဦးဌေးအောင် (မဟာရန်ကုန် ၊ အောက်မြန်မာပြည် ၊ ရုပ်ရှင် ပြသရေးမန်နေဂျာ)
+          </p>
+          <p>
+            <label class="prefix">(ရုံးခန်း)</label>- အမှတ်(၂၂၂) ၊
+            ပထမထပ်(၃၇)လမ်း(အထက်)၊ ရန်ကုန်မြို့
+          </p>
+          <p>ဖုန်း : 09-5113818</p>
+        </div>
+      </div>
+
+      <div class="card card-detail">
+        <h5 class="card-header">
+          {{ selectedDate }} - တစ်ရုံချင်း ဝင်ငွေစာရင်း
+        </h5>
+        <div class="card-body">
+          <table class="table table-hover table-striped table-bordered">
+            <thead>
+              <tr>
+                <th class="text-center">စဉ်</th>
+                <th>ရုံအမည်</th>
+                <th class="text-end">ပွဲစဉ်(၁)</th>
+                <th class="text-end">ပွဲစဉ်(၂)</th>
+                <th class="text-end">ပွဲစဉ်(၃)</th>
+                <th class="text-end">ပွဲစဉ်(၄)</th>
+                <th class="text-end">ပွဲတိုး(၁)</th>
+                <th class="text-end">ပွဲတိုး(၂)</th>
+                <th class="text-end">စုစုပေါင်း</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container
+                *ngFor="let movie of movieincomeShowPlanList; let i = index"
+              >
+                <!-- Group Title Row (only when category changes) -->
+                <tr
+                  *ngIf="
+                    i === 0 ||
+                    movieincomeShowPlanList[i - 1].CategoryCD !==
+                      movie.CategoryCD
+                  "
+                  class="category-row"
+                >
+                  <td colspan="2" class="category-title">
+                    {{ movie.CategoryNameEng }} (
+                    {{ getTotalCount(movie.CategoryCD) }} ရုံ |
+                    {{ getTotalAmount(movie.CategoryCD) }} )
+                  </td>
+                  <td [attr.colspan]="movieshowPlanDateList.length + 7"></td>
+                </tr>
+
+                <tr>
+                  <td class="text-center first-col">{{ i + 1 }}</td>
+                  <td class="second-col">{{ movie.CinemaNameMM }}</td>
+                  <!-- Show1 -->
+                  <td class="text-end">
+                    <div>
+                      <span [ngClass]="{ maxamount: movie.MaxAmountShow1 }">
+                        {{ movie.MaxAmountShow1 ? "*" : ""
+                        }}{{
+                          movie.CancelShow1
+                            ? "ပွဲပိတ်"
+                            : (movie.Show1 === "0" ? "" : movie.Show1) || " "
+                        }}
+                      </span>
+                    </div>
+                  </td>
+                  <!-- Show2 -->
+                  <td class="text-end">
+                    <div>
+                      <span [ngClass]="{ maxamount: movie.MaxAmountShow2 }">
+                        {{ movie.MaxAmountShow2 ? "*" : ""
+                        }}{{
+                          movie.CancelShow2
+                            ? "ပွဲပိတ်"
+                            : (movie.Show2 === "0" ? "" : movie.Show2) || " "
+                        }}
+                      </span>
+                    </div>
+                  </td>
+                  <!-- Show3 -->
+                  <td class="text-end">
+                    <div>
+                      <span [ngClass]="{ maxamount: movie.MaxAmountShow3 }">
+                        {{ movie.MaxAmountShow3 ? "*" : ""
+                        }}{{
+                          movie.CancelShow3
+                            ? "ပွဲပိတ်"
+                            : (movie.Show3 === "0" ? "" : movie.Show3) || " "
+                        }}
+                      </span>
+                    </div>
+                  </td>
+                  <!-- Show4 -->
+                  <td class="text-end">
+                    <div>
+                      <span [ngClass]="{ maxamount: movie.MaxAmountShow4 }">
+                        {{ movie.MaxAmountShow4 ? "*" : ""
+                        }}{{
+                          movie.CancelShow4
+                            ? "ပွဲပိတ်"
+                            : (movie.Show4 === "0" ? "" : movie.Show4) || " "
+                        }}
+                      </span>
+                    </div>
+                  </td>
+                  <!-- ExtraShow1 -->
+                  <td class="text-end">
+                    <div>
+                      <span
+                        [ngClass]="{ maxamount: movie.MaxAmountExtraShow1 }"
+                      >
+                        {{ movie.MaxAmountExtraShow1 ? "*" : ""
+                        }}{{
+                          movie.CancelExtraShow1
+                            ? "ပွဲပိတ်"
+                            : (movie.ExtraShow1 === "0"
+                                ? ""
+                                : movie.ExtraShow1) || " "
+                        }}
+                      </span>
+                    </div>
+                  </td>
+                  <!-- ExtraShow2 -->
+                  <td class="text-end">
+                    <div>
+                      <span
+                        [ngClass]="{ maxamount: movie.MaxAmountExtraShow2 }"
+                      >
+                        {{ movie.MaxAmountExtraShow2 ? "*" : ""
+                        }}{{
+                          movie.CancelExtraShow2
+                            ? "ပွဲပိတ်"
+                            : (movie.ExtraShow2 === "0"
+                                ? ""
+                                : movie.ExtraShow2) || " "
+                        }}
+                      </span>
+                    </div>
+                  </td>
+                  <td class="text-end">{{ movie.TotalIncome }}</td>
+                </tr>
+              </ng-container>
+              <tr class="footer-row">
+                <td colspan="8" class="text-end">
+                  မြန်မာတစ်နိုင်ငံလုံး ({{ getTotalCount() }})ရုံ စုစုပေါင်းရငွေ
+                </td>
+                <td class="text-end">{{ getFooterTotal("TotalIncome") }}</td>
+              </tr>
+              <tr class="footer-row">
+                <td colspan="8" class="text-end">ယမန်နေ့ထိ ရငွေ</td>
+                <td class="text-end">{{ getFooterTotalYesterday() }}</td>
+              </tr>
+              <tr class="footer-row">
+                <td colspan="8" class="text-end">
+                  ယနေ့ထိ ({{ getDateCount() }})ရက်ပေါင်း ရငွေ
+                </td>
+                <td class="text-end">{{ getFooterTotalToday() }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <hr class="divider" />
+      <div class="card card-detail">
+        <h5 class="card-header">
+          {{ selectedDate }} - Group အလိုက် ဝင်ငွေစာရင်း
+        </h5>
+        <div class="card-body">
+          <table class="table table-hover table-striped table-bordered">
+            <thead>
+              <tr>
+                <th class="text-center">စဉ်</th>
+                <th>Group</th>
+                <th class="text-end">ရုံအရေအတွက်</th>
+                <th class="text-end">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let group of movieincomeByGroup; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td>{{ group.CategoryName }}</td>
+                <td class="text-end">{{ group.TotalCount }}</td>
+                <td class="text-end">
+                  {{ group.TotalIncome | number : "1.0-0" }}
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="text-end">စုစုပေါင်း</td>
+                <td class="text-end">{{ getTotalCount() }}</td>
+                <td class="text-end">{{ getFooterTotal("TotalIncome") }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <hr class="divider" />
+      <div class="card card-detail">
+        <h5 class="card-header">
+          {{ selectedWeekName }} ရက်အလိုက် စာရင်းချုပ်
+        </h5>
+        <div class="card-body">
+          <table class="table table-hover table-striped table-bordered">
+            <thead>
+              <tr>
+                <th class="text-center">စဉ်</th>
+                <th>Date</th>
+                <th class="text-end">Daily</th>
+                <th class="text-end">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let day of movieincomeByDay; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td></td>
+                <td class="text-end">{{ day.TotalIncome }}</td>
+                <td class="text-end">{{ i + 1 }} Day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="selectedType === '2'" id="divweekly" class="row mb-5">
+      <div *ngFor="let category of movieCategoryList" class="col-md-12 mb-4">
+        <div class="card card-detail">
+          <h5 class="card-header">
+            {{ category.CategoryNameEng }}
+          </h5>
+          <div class="card-body">
+            <table class="table table-hover table-striped table-bordered">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="text-center align-middle">စဉ်</th>
+                  <th rowspan="2" class="align-middle">ရုံအမည်</th>
+                  <th rowspan="2" class="text-end align-middle">Total</th>
+                  <th colspan="2" class="text-center td-cinema">ရုံရှင်</th>
+                  <th colspan="2" class="text-center td-movie">ကားရှင်</th>
+                </tr>
+                <tr>
+                  <th class="text-center col-amount td-cinema">(%)</th>
+                  <th class="text-end col-amount td-cinema">Amount</th>
+                  <th class="text-center col-amount td-movie">(%)</th>
+                  <th class="text-end col-amount td-movie">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="
+                    let movie of getFilteredMoviesByCategory(
+                      category.CategoryCD
+                    );
+                    let i = index
+                  "
+                >
+                  <td class="text-center">{{ i + 1 }}</td>
+                  <td>{{ movie.CinemaNameMM }}</td>
+                  <td class="text-end col-amount">{{ movie.TotalIncome }}</td>
+                  <td
+                    class="text-center td-input col-amount td-cinema"
+                    (click)="startEdit(movie.CinemaCD + '_cinema')"
+                  >
+                    <!-- Normal View -->
+                    <div *ngIf="!isEditing[movie.CinemaCD + '_cinema']">
+                      {{ movie.CinemaPercent }} %
+                    </div>
+
+                    <!-- Edit Mode -->
+                    <div
+                      *ngIf="isEditing[movie.CinemaCD + '_cinema']"
+                      class="edit-container"
+                    >
+                      <input
+                        type="text"
+                        [(ngModel)]="editedValues[movie.CinemaCD + '_cinema']"
+                        class="form-control form-control-sm text-end table-input"
+                        (keydown)="allowOnlyNumbers($event)"
+                        maxlength="2"
+                      />
+
+                      <div class="d-flex justify-content-end mt-4">
+                        <button
+                          class="btn btn-sm btn-secondary w70px me-2"
+                          (click)="
+                            isEditing[movie.CinemaCD + '_cinema'] = false;
+                            $event.stopPropagation()
+                          "
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          class="btn btn-sm btn-primary w70px"
+                          (click)="
+                            saveEdit(movie.CinemaCD, 'cinema', 'movie');
+                            isEditing[movie.CinemaCD + '_cinema'] = false;
+                            $event.stopPropagation()
+                          "
+                        >
+                          OK
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-end col-amount td-cinema">
+                    {{ movie.CinemaAmount }}
+                  </td>
+                  <td
+                    class="text-center td-input col-amount td-movie"
+                    (click)="startEdit(movie.CinemaCD + '_movie')"
+                  >
+                    <!-- Normal View -->
+                    <div *ngIf="!isEditing[movie.CinemaCD + '_movie']">
+                      {{ movie.MoviePercent }} %
+                    </div>
+
+                    <!-- Edit Mode -->
+                    <div
+                      *ngIf="isEditing[movie.CinemaCD + '_movie']"
+                      class="edit-container"
+                    >
+                      <input
+                        type="text"
+                        [(ngModel)]="editedValues[movie.CinemaCD + '_movie']"
+                        class="form-control form-control-sm text-end table-input"
+                        (keydown)="allowOnlyNumbers($event)"
+                        maxlength="2"
+                      />
+
+                      <div class="d-flex justify-content-end mt-4">
+                        <button
+                          class="btn btn-sm btn-secondary w70px me-2"
+                          (click)="
+                            isEditing[movie.CinemaCD + '_movie'] = false;
+                            $event.stopPropagation()
+                          "
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          class="btn btn-sm btn-primary w70px"
+                          (click)="
+                            saveEdit(movie.CinemaCD, 'movie', 'cinema');
+                            isEditing[movie.CinemaCD + '_movie'] = false;
+                            $event.stopPropagation()
+                          "
+                        >
+                          OK
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-end col-amount td-movie">
+                    {{ movie.MovieAmount }}
+                  </td>
+                </tr>
+                <tr class="footer-row">
+                  <td colspan="2" class="text-end">စုစုပေါင်း</td>
+                  <td class="text-end col-amount">
+                    {{
+                      getFooterCategoryTotal("TotalIncome", category.CategoryCD)
+                    }}
+                  </td>
+                  <td class="text-center col-amount">-</td>
+                  <td class="text-end col-amount">
+                    {{
+                      getFooterCategoryTotal(
+                        "CinemaAmount",
+                        category.CategoryCD
+                      )
+                    }}
+                  </td>
+                  <td class="text-center col-amount">-</td>
+                  <td class="text-end col-amount">
+                    {{
+                      getFooterCategoryTotal("MovieAmount", category.CategoryCD)
+                    }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="selectedType === '3'" id="divshowplan" class="row mb-5">
+      <!-- Left Column -->
+      <div class="col-md-6">
+        <div *ngFor="let category of leftCategories" class="mb-4">
+          <div class="card card-detail">
+            <h5 class="card-header">
+              {{ category.CategoryNameEng }}
+            </h5>
+            <div class="card-body">
+              <table class="table table-hover table-striped table-bordered">
+                <thead>
+                  <tr>
+                    <th class="text-center align-middle">စဉ်</th>
+                    <th class="align-middle">ရုံအမည်</th>
+                    <th class="align-middle">မြို့</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="
+                      let movie of getFilteredShowPlanByCategory(
+                        category.CategoryCD
+                      );
+                      let i = index
+                    "
+                  >
+                    <td class="text-center">{{ i + 1 }}</td>
+                    <td>{{ movie.CinemaNameMM }}</td>
+                    <td>{{ movie.CityName }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-md-6">
+        <div *ngFor="let category of rightCategories" class="mb-4">
+          <div class="card card-detail">
+            <h5 class="card-header">
+              {{ category.CategoryNameEng }}
+            </h5>
+            <div class="card-body">
+              <table class="table table-hover table-striped table-bordered">
+                <thead>
+                  <tr>
+                    <th class="text-center align-middle">စဉ်</th>
+                    <th class="align-middle">ရုံအမည်</th>
+                    <th class="align-middle">မြို့</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="
+                      let movie of getFilteredShowPlanByCategory(
+                        category.CategoryCD
+                      );
+                      let i = index
+                    "
+                  >
+                    <td class="text-center">{{ i + 1 }}</td>
+                    <td>{{ movie.CinemaNameMM }}</td>
+                    <td>{{ movie.CityName }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="selectedType === '4'" id="divgroup" class="row mb-5">
+      <div class="card card-detail">
+        <div class="card-body">
+          <div class="group-title">အချိုးကျ ခွဲဝေမှု (50 - 50)</div>
+          <table class="table table-hover table-striped table-bordered">
+            <thead>
+              <tr class="group-table">
+                <th class="text-center">စဉ်</th>
+                <th class="text-center">ရုံအမည်</th>
+                <th class="text-end"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of movieincomeByGroupList; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td>{{ data.CinemaName }}</td>
+                <td class="text-end">{{ data.Total | number : "1.0-0" }}</td>
+              </tr>
+              <tr class="footer-row">
+                <td colspan="2" class="text-end">စုစုပေါင်းရငွေ</td>
+                <td class="text-end">{{ getincomebygroupTotal(1) }}</td>
+              </tr>
+              <tr class="footer-row">
+                <td colspan="2" class="text-end">ကားရှင်</td>
+                <td class="text-end">{{ getincomebygroupTotal(2) }}</td>
+              </tr>
+              <tr class="footer-row">
+                <td colspan="2" class="text-end">ရုံရှင်</td>
+                <td class="text-end">{{ getincomebygroupTotal(2) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

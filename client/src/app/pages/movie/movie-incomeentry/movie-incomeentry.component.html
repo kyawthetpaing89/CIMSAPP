@@ -1,0 +1,810 @@
+<div class="card">
+  <h5 class="card-header">ဝင်ငွေစာရင်း</h5>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-lg-9 col-xl-10">
+        <div class="row">
+          <div class="col-3">
+            <label for="ddlmovie" class="form-label">ရုပ်ရှင်ကား အမည်</label>
+            <select
+              id="ddlmovie"
+              class="form-select form-select-sm"
+              (change)="onMovieChange($event)"
+            >
+              <option *ngFor="let movie of movieList" [value]="movie.movieCD">
+                {{ movie.movieName }}
+              </option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="ddlweekno" class="form-label">အပတ်စဉ်</label>
+            <select
+              id="ddlweekno"
+              class="form-select form-select-sm"
+              [(ngModel)]="selectedWeek"
+              (change)="onWeekChange($event)"
+            >
+              <option
+                *ngFor="let showplan of movieshowPlanList"
+                [value]="showplan.WeekNo"
+              >
+                {{ showplan.WeekNoText }}
+              </option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="ddlShowDate" class="form-label">နေ့စွဲ</label>
+            <select
+              id="ddlShowDate"
+              class="form-select form-select-sm"
+              [(ngModel)]="selectedDate"
+              (ngModelChange)="onShowDateChange()"
+            >
+              <option *ngFor="let date of movieshowPlanDateList" [value]="date">
+                {{ date }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-xl-2 d-flex align-items-end">
+        <div class="col-lg-12 col-xl-12 d-flex justify-content-end">
+          <button
+            id="btnprint"
+            type="button"
+            class="btn btn-sm btn-primary w150 mr2"
+          >
+            Print ထုတ်ရန်
+          </button>
+        </div>
+      </div>
+    </div>
+    <hr />
+    <div class="row mb5"></div>
+    <div class="table-responsive">
+      <table
+        id="tblmovieincome"
+        class="table table-hover table-striped table-bordered"
+      >
+        <thead>
+          <tr>
+            <th rowspan="2" class="text-center align-middle title1 first-col">
+              စဉ်
+            </th>
+            <th rowspan="2" class="align-middle title1 second-col">ရုံအမည်</th>
+            <th colspan="7" class="text-center title2">
+              {{ selectedDate }} နေ့ဝင်ငွေစာရင်း
+            </th>
+            <th
+              class="text-center title3"
+              [attr.colspan]="movieshowPlanDateList.length"
+            >
+              {{ selectedWeekName }} စာရင်းချုပ်
+            </th>
+          </tr>
+          <tr>
+            <th class="text-end title2 td-income">ပွဲစဉ်(၁)</th>
+            <th class="text-end title2 td-income">ပွဲစဉ်(၂)</th>
+            <th class="text-end title2 td-income">ပွဲစဉ်(၃)</th>
+            <th class="text-end title2 td-income">ပွဲစဉ်(၄)</th>
+            <th class="text-end title2 td-income">ပွဲတိုး(၁)</th>
+            <th class="text-end title2 td-income">ပွဲတိုး(၂)</th>
+            <th class="text-end title2 td-income">စုစုပေါင်း</th>
+            <th
+              ngClass="text-end title3 td-income"
+              *ngFor="let date of movieshowPlanDateList; let i = index"
+              class="text-end"
+            >
+              {{ i + 1 }} ရက်
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container
+            *ngFor="let movie of movieincomeShowPlanList; let i = index"
+          >
+            <!-- Group Title Row (only when category changes) -->
+            <tr
+              *ngIf="
+                i === 0 ||
+                movieincomeShowPlanList[i - 1].CategoryCD !== movie.CategoryCD
+              "
+              class="category-row"
+            >
+              <td colspan="2" class="category-title">
+                {{ movie.CategoryNameEng }} (
+                {{ getTotalCount(movie.CategoryCD) }} ရုံ |
+                {{ getTotalAmount(movie.CategoryCD) }} )
+              </td>
+              <td [attr.colspan]="movieshowPlanDateList.length"></td>
+              <td class="text-end dayilyincome">
+                {{ getDailyTotal(movie.CategoryCD, "1") }}
+              </td>
+              <td class="text-end dayilyincome">
+                {{ getDailyTotal(movie.CategoryCD, "2") }}
+              </td>
+              <td class="text-end dayilyincome">
+                {{ getDailyTotal(movie.CategoryCD, "3") }}
+              </td>
+              <td class="text-end dayilyincome">
+                {{ getDailyTotal(movie.CategoryCD, "4") }}
+              </td>
+              <td class="text-end dayilyincome">
+                {{ getDailyTotal(movie.CategoryCD, "5") }}
+              </td>
+              <td class="text-end dayilyincome">
+                {{ getDailyTotal(movie.CategoryCD, "6") }}
+              </td>
+              <td class="text-end dayilyincome">
+                {{ getDailyTotal(movie.CategoryCD, "7") }}
+              </td>
+            </tr>
+
+            <tr>
+              <td class="text-center first-col">{{ i + 1 }}</td>
+              <td class="second-col">{{ movie.CinemaNameMM }}</td>
+              <!-- Show1 -->
+              <td
+                class="text-end td-income"
+                (click)="startEdit(movie.CinemaCD + '-show1')"
+              >
+                <!-- Normal View -->
+                <div *ngIf="!isEditing[movie.CinemaCD + '-show1']">
+                  <span [ngClass]="{ maxamount: movie.MaxAmountShow1 }">
+                    {{ movie.MaxAmountShow1 ? "*" : ""
+                    }}{{
+                      movie.CancelShow1
+                        ? "ပွဲပိတ်"
+                        : (movie.Show1 === "0" ? "" : movie.Show1) || " "
+                    }}
+                  </span>
+                </div>
+
+                <!-- Edit Mode -->
+                <div
+                  *ngIf="isEditing[movie.CinemaCD + '-show1']"
+                  class="edit-container"
+                >
+                  <input
+                    type="text"
+                    [(ngModel)]="editedValues[movie.CinemaCD + '-show1']"
+                    class="form-control form-control-sm text-end table-input"
+                    maxlength="10"
+                    [disabled]="cancelshowValues[movie.CinemaCD + '-show1']"
+                    (ngModelChange)="
+                      formatNumber($event, movie.CinemaCD + '-show1')
+                    "
+                    (keydown)="allowOnlyNumbers($event)"
+                  />
+
+                  <!-- Checkbox Container -->
+                  <div
+                    class="d-flex justify-content-between align-items-center mt-4 mb-2"
+                  >
+                    <!-- Left Checkbox (Cancel Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          cancelshowValues[movie.CinemaCD + '-show1']
+                        "
+                        class="form-check-input me-2"
+                        id="{{ movie.CinemaCD }}-cancelshow1"
+                        (change)="onCancelShowChange(movie.CinemaCD + '-show1')"
+                      />
+                      <label
+                        for="{{ movie.CinemaCD }}-cancelshow1"
+                        class="ms-1"
+                      >
+                        ပွဲပိတ်
+                      </label>
+                    </div>
+
+                    <!-- Right Checkbox (Max Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="maxshowValues[movie.CinemaCD + '-show1']"
+                        class="form-check-input me-2"
+                        id="{{ movie.CinemaCD }}-maxshow1"
+                      />
+                      <label for="{{ movie.CinemaCD }}-maxshow1" class="ms-1">
+                        ရုံပြည့်
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-end mt-4">
+                    <button
+                      class="btn btn-sm btn-secondary w70px me-2"
+                      (click)="
+                        isEditing[movie.CinemaCD + '-show1'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary w70px"
+                      (click)="
+                        saveEdit(
+                          movie.CinemaCD,
+                          '1',
+                          movie.CinemaCD + '-show1'
+                        );
+                        isEditing[movie.CinemaCD + '-show1'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      OK
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <!-- Show2 -->
+              <td
+                class="text-end td-income"
+                (click)="startEdit(movie.CinemaCD + '-show2')"
+              >
+                <!-- Normal View -->
+                <div *ngIf="!isEditing[movie.CinemaCD + '-show2']">
+                  <span [ngClass]="{ maxamount: movie.MaxAmountShow2 }">
+                    {{ movie.MaxAmountShow2 ? "*" : ""
+                    }}{{
+                      movie.CancelShow2
+                        ? "ပွဲပိတ်"
+                        : (movie.Show2 === "0" ? "" : movie.Show2) || " "
+                    }}
+                  </span>
+                </div>
+
+                <!-- Edit Mode -->
+                <div
+                  *ngIf="isEditing[movie.CinemaCD + '-show2']"
+                  class="edit-container"
+                >
+                  <input
+                    type="text"
+                    [(ngModel)]="editedValues[movie.CinemaCD + '-show2']"
+                    class="form-control form-control-sm text-end table-input"
+                    [disabled]="cancelshowValues[movie.CinemaCD + '-show2']"
+                    (ngModelChange)="
+                      formatNumber($event, movie.CinemaCD + '-show2')
+                    "
+                    (keydown)="allowOnlyNumbers($event)"
+                  />
+
+                  <!-- Checkbox Container -->
+                  <div
+                    class="d-flex justify-content-between align-items-center mt-4 mb-2"
+                  >
+                    <!-- Left Checkbox (Cancel Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          cancelshowValues[movie.CinemaCD + '-show2']
+                        "
+                        class="form-check-input me-2"
+                        id="cancelshow-{{ movie.CinemaCD + '-show2' }}"
+                        (change)="onCancelShowChange(movie.CinemaCD + '-show2')"
+                      />
+                      <label
+                        for="cancelshow-{{ movie.CinemaCD + '-show2' }}"
+                        class="ms-1"
+                      >
+                        ပွဲပိတ်
+                      </label>
+                    </div>
+
+                    <!-- Right Checkbox (Max Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="maxshowValues[movie.CinemaCD + '-show2']"
+                        class="form-check-input me-2"
+                        id="maxshow-{{ movie.CinemaCD + '-show2' }}"
+                      />
+                      <label
+                        for="maxshow-{{ movie.CinemaCD + '-show2' }}"
+                        class="ms-1"
+                      >
+                        ရုံပြည့်
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-end mt-4">
+                    <button
+                      class="btn btn-sm btn-secondary w70px me-2"
+                      (click)="
+                        isEditing[movie.CinemaCD + '-show2'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary w70px"
+                      (click)="
+                        saveEdit(
+                          movie.CinemaCD,
+                          '2',
+                          movie.CinemaCD + '-show2'
+                        );
+                        isEditing[movie.CinemaCD + '-show2'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      OK
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <!-- Show3 -->
+              <td
+                class="text-end td-income"
+                (click)="startEdit(movie.CinemaCD + '-show3')"
+              >
+                <!-- Normal View -->
+                <div *ngIf="!isEditing[movie.CinemaCD + '-show3']">
+                  <span [ngClass]="{ maxamount: movie.MaxAmountShow3 }">
+                    {{ movie.MaxAmountShow3 ? "*" : ""
+                    }}{{
+                      movie.CancelShow3
+                        ? "ပွဲပိတ်"
+                        : (movie.Show3 === "0" ? "" : movie.Show3) || " "
+                    }}
+                  </span>
+                </div>
+
+                <!-- Edit Mode -->
+                <div
+                  *ngIf="isEditing[movie.CinemaCD + '-show3']"
+                  class="edit-container"
+                >
+                  <input
+                    type="text"
+                    [(ngModel)]="editedValues[movie.CinemaCD + '-show3']"
+                    class="form-control form-control-sm text-end table-input"
+                    [disabled]="cancelshowValues[movie.CinemaCD + '-show3']"
+                    (ngModelChange)="
+                      formatNumber($event, movie.CinemaCD + '-show3')
+                    "
+                    (keydown)="allowOnlyNumbers($event)"
+                  />
+
+                  <!-- Checkbox Container -->
+                  <div
+                    class="d-flex justify-content-between align-items-center mt-4 mb-2"
+                  >
+                    <!-- Left Checkbox (Cancel Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          cancelshowValues[movie.CinemaCD + '-show3']
+                        "
+                        class="form-check-input me-2"
+                        id="cancelshow-{{ movie.CinemaCD + '-show3' }}"
+                        (change)="onCancelShowChange(movie.CinemaCD + '-show3')"
+                      />
+                      <label
+                        for="cancelshow-{{ movie.CinemaCD + '-show3' }}"
+                        class="ms-1"
+                      >
+                        ပွဲပိတ်
+                      </label>
+                    </div>
+
+                    <!-- Right Checkbox (Max Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="maxshowValues[movie.CinemaCD + '-show3']"
+                        class="form-check-input me-2"
+                        id="maxshow-{{ movie.CinemaCD + '-show3' }}"
+                      />
+                      <label
+                        for="maxshow-{{ movie.CinemaCD + '-show3' }}"
+                        class="ms-1"
+                      >
+                        ရုံပြည့်
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-end mt-4">
+                    <button
+                      class="btn btn-sm btn-secondary w70px me-2"
+                      (click)="
+                        isEditing[movie.CinemaCD + '-show3'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary w70px"
+                      (click)="
+                        saveEdit(
+                          movie.CinemaCD,
+                          '3',
+                          movie.CinemaCD + '-show3'
+                        );
+                        isEditing[movie.CinemaCD + '-show3'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      OK
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <!-- Show4 -->
+              <td
+                class="text-end td-income"
+                (click)="startEdit(movie.CinemaCD + '-show4')"
+              >
+                <!-- Normal View -->
+                <div *ngIf="!isEditing[movie.CinemaCD + '-show4']">
+                  <span [ngClass]="{ maxamount: movie.MaxAmountShow4 }">
+                    {{ movie.MaxAmountShow4 ? "*" : ""
+                    }}{{
+                      movie.CancelShow4
+                        ? "ပွဲပိတ်"
+                        : (movie.Show4 === "0" ? "" : movie.Show4) || " "
+                    }}
+                  </span>
+                </div>
+
+                <!-- Edit Mode -->
+                <div
+                  *ngIf="isEditing[movie.CinemaCD + '-show4']"
+                  class="edit-container"
+                >
+                  <input
+                    type="text"
+                    [(ngModel)]="editedValues[movie.CinemaCD + '-show4']"
+                    class="form-control form-control-sm text-end table-input"
+                    [disabled]="cancelshowValues[movie.CinemaCD + '-show4']"
+                    (ngModelChange)="
+                      formatNumber($event, movie.CinemaCD + '-show4')
+                    "
+                    (keydown)="allowOnlyNumbers($event)"
+                  />
+
+                  <!-- Checkbox Container -->
+                  <div
+                    class="d-flex justify-content-between align-items-center mt-4 mb-2"
+                  >
+                    <!-- Left Checkbox (Cancel Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          cancelshowValues[movie.CinemaCD + '-show4']
+                        "
+                        class="form-check-input me-2"
+                        id="cancelshow-{{ movie.CinemaCD + '-show4' }}"
+                        (change)="onCancelShowChange(movie.CinemaCD + '-show4')"
+                      />
+                      <label
+                        for="cancelshow-{{ movie.CinemaCD + '-show4' }}"
+                        class="ms-1"
+                      >
+                        ပွဲပိတ်
+                      </label>
+                    </div>
+
+                    <!-- Right Checkbox (Max Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="maxshowValues[movie.CinemaCD + '-show4']"
+                        class="form-check-input me-2"
+                        id="maxshow-{{ movie.CinemaCD + '-show4' }}"
+                      />
+                      <label
+                        for="maxshow-{{ movie.CinemaCD + '-show4' }}"
+                        class="ms-1"
+                      >
+                        ရုံပြည့်
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-end mt-4">
+                    <button
+                      class="btn btn-sm btn-secondary w70px me-2"
+                      (click)="
+                        isEditing[movie.CinemaCD + '-show4'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary w70px"
+                      (click)="
+                        saveEdit(
+                          movie.CinemaCD,
+                          '4',
+                          movie.CinemaCD + '-show4'
+                        );
+                        isEditing[movie.CinemaCD + '-show4'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      OK
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <!-- ExtraShow1 -->
+              <td
+                class="text-end td-income"
+                (click)="startEdit(movie.CinemaCD + '-extrashow1')"
+              >
+                <!-- Normal View -->
+                <div *ngIf="!isEditing[movie.CinemaCD + '-extrashow1']">
+                  <span [ngClass]="{ maxamount: movie.MaxAmountExtraShow1 }">
+                    {{ movie.MaxAmountExtraShow1 ? "*" : ""
+                    }}{{
+                      movie.CancelExtraShow1
+                        ? "ပွဲပိတ်"
+                        : (movie.ExtraShow1 === "0" ? "" : movie.ExtraShow1) ||
+                          " "
+                    }}
+                  </span>
+                </div>
+
+                <!-- Edit Mode -->
+                <div
+                  *ngIf="isEditing[movie.CinemaCD + '-extrashow1']"
+                  class="edit-container"
+                >
+                  <input
+                    type="text"
+                    [(ngModel)]="editedValues[movie.CinemaCD + '-extrashow1']"
+                    class="form-control form-control-sm text-end table-input"
+                    [disabled]="
+                      cancelshowValues[movie.CinemaCD + '-extrashow1']
+                    "
+                    (ngModelChange)="
+                      formatNumber($event, movie.CinemaCD + '-extrashow1')
+                    "
+                    (keydown)="allowOnlyNumbers($event)"
+                  />
+
+                  <!-- Checkbox Container -->
+                  <div
+                    class="d-flex justify-content-between align-items-center mt-4 mb-2"
+                  >
+                    <!-- Left Checkbox (Cancel Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          cancelshowValues[movie.CinemaCD + '-extrashow1']
+                        "
+                        class="form-check-input me-2"
+                        id="cancelshow-{{ movie.CinemaCD + '-extrashow1' }}"
+                        (change)="
+                          onCancelShowChange(movie.CinemaCD + '-extrashow1')
+                        "
+                      />
+                      <label
+                        for="cancelshow-{{ movie.CinemaCD + '-extrashow1' }}"
+                        class="ms-1"
+                      >
+                        ပွဲပိတ်
+                      </label>
+                    </div>
+
+                    <!-- Right Checkbox (Max Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          maxshowValues[movie.CinemaCD + '-extrashow1']
+                        "
+                        class="form-check-input me-2"
+                        id="maxshow-{{ movie.CinemaCD + '-extrashow1' }}"
+                      />
+                      <label
+                        for="maxshow-{{ movie.CinemaCD + '-extrashow1' }}"
+                        class="ms-1"
+                      >
+                        ရုံပြည့်
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-end mt-4">
+                    <button
+                      class="btn btn-sm btn-secondary w70px me-2"
+                      (click)="
+                        isEditing[movie.CinemaCD + '-extrashow1'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary w70px"
+                      (click)="
+                        saveEdit(
+                          movie.CinemaCD,
+                          '5',
+                          movie.CinemaCD + '-extrashow1'
+                        );
+                        isEditing[movie.CinemaCD + '-extrashow1'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      OK
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <!-- ExtraShow2 -->
+              <td
+                class="text-end td-income"
+                (click)="startEdit(movie.CinemaCD + '-extrashow2')"
+              >
+                <!-- Normal View -->
+                <div *ngIf="!isEditing[movie.CinemaCD + '-extrashow1']">
+                  <span [ngClass]="{ maxamount: movie.MaxAmountExtraShow2 }">
+                    {{ movie.MaxAmountExtraShow2 ? "*" : ""
+                    }}{{
+                      movie.CancelExtraShow2
+                        ? "ပွဲပိတ်"
+                        : (movie.ExtraShow2 === "0" ? "" : movie.ExtraShow2) ||
+                          " "
+                    }}
+                  </span>
+                </div>
+
+                <!-- Edit Mode -->
+                <div
+                  *ngIf="isEditing[movie.CinemaCD + '-extrashow2']"
+                  class="edit-container"
+                >
+                  <input
+                    type="text"
+                    [(ngModel)]="editedValues[movie.CinemaCD + '-extrashow2']"
+                    class="form-control form-control-sm text-end table-input"
+                    [disabled]="
+                      cancelshowValues[movie.CinemaCD + '-extrashow2']
+                    "
+                    (ngModelChange)="
+                      formatNumber($event, movie.CinemaCD + '-extrashow2')
+                    "
+                    (keydown)="allowOnlyNumbers($event)"
+                  />
+
+                  <!-- Checkbox Container -->
+                  <div
+                    class="d-flex justify-content-between align-items-center mt-4 mb-2"
+                  >
+                    <!-- Left Checkbox (Cancel Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          cancelshowValues[movie.CinemaCD + '-extrashow2']
+                        "
+                        class="form-check-input me-2"
+                        id="cancelshow-{{ movie.CinemaCD + '-extrashow2' }}"
+                        (change)="
+                          onCancelShowChange(movie.CinemaCD + '-extrashow2')
+                        "
+                      />
+                      <label
+                        for="cancelshow-{{ movie.CinemaCD + '-extrashow2' }}"
+                        class="ms-1"
+                      >
+                        ပွဲပိတ်
+                      </label>
+                    </div>
+
+                    <!-- Right Checkbox (Max Show) -->
+                    <div class="d-flex align-items-center">
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="
+                          maxshowValues[movie.CinemaCD + '-extrashow2']
+                        "
+                        class="form-check-input me-2"
+                        id="maxshow-{{ movie.CinemaCD + '-extrashow2' }}"
+                      />
+                      <label
+                        for="maxshow-{{ movie.CinemaCD + '-extrashow2' }}"
+                        class="ms-1"
+                      >
+                        ရုံပြည့်
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-end mt-4">
+                    <button
+                      class="btn btn-sm btn-secondary w70px me-2"
+                      (click)="
+                        isEditing[movie.CinemaCD + '-extrashow2'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary w70px"
+                      (click)="
+                        saveEdit(
+                          movie.CinemaCD,
+                          '6',
+                          movie.CinemaCD + '-extrashow2'
+                        );
+                        isEditing[movie.CinemaCD + '-extrashow2'] = false;
+                        $event.stopPropagation()
+                      "
+                    >
+                      OK
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="text-end td-income">{{ movie.TotalIncome }}</td>
+              <td
+                *ngFor="let date of movieshowPlanDateList; let i = index"
+                class="text-end summary-col td-income"
+              >
+                <ng-container *ngIf="i + 1 === 1">{{
+                  movie.Day1Total || ""
+                }}</ng-container>
+                <ng-container *ngIf="i + 1 === 2">{{
+                  movie.Day2Total || ""
+                }}</ng-container>
+                <ng-container *ngIf="i + 1 === 3">{{
+                  movie.Day3Total || ""
+                }}</ng-container>
+                <ng-container *ngIf="i + 1 === 4">{{
+                  movie.Day4Total || ""
+                }}</ng-container>
+                <ng-container *ngIf="i + 1 === 5">{{
+                  movie.Day5Total || ""
+                }}</ng-container>
+                <ng-container *ngIf="i + 1 === 6">{{
+                  movie.Day6Total || ""
+                }}</ng-container>
+                <ng-container *ngIf="i + 1 === 7">{{
+                  movie.Day7Total || ""
+                }}</ng-container>
+                <ng-container *ngIf="i + 1 === 8">{{
+                  movie.Day8Total || ""
+                }}</ng-container>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+        <tfoot>
+          <tr class="footer-row">
+            <td colspan="8" class="text-right td-footer">
+              မြန်မာတစ်နိုင်ငံလုံး ({{ getTotalCount() }})ရုံ စုစုပေါင်းရငွေ
+            </td>
+            <td class="text-end td-footer td-income">
+              {{ getFooterTotal(`TotalIncome`) }}
+            </td>
+            <td
+              *ngFor="let date of movieshowPlanDateList; let i = index"
+              class="text-end summary-col td-income"
+            >
+              {{ getFooterTotal(`Day${i + 1}Total`) }}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>

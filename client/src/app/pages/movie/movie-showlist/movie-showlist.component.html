@@ -1,0 +1,148 @@
+<div class="card">
+  <h5 class="card-header">ဝင်ငွေစာရင်း</h5>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-lg-9 col-xl-10">
+        <div class="row">
+          <div class="col-3">
+            <label for="ddlmovie" class="form-label">ရုပ်ရှင်ကား အမည်</label>
+            <select
+              id="ddlmovie"
+              class="form-select form-select-sm"
+              (change)="onMovieChange($event)"
+            >
+              <option *ngFor="let movie of movieList" [value]="movie.movieCD">
+                {{ movie.movieName }}
+              </option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="ddlweekno" class="form-label">အပတ်စဉ်</label>
+            <select
+              id="ddlweekno"
+              class="form-select form-select-sm"
+              [(ngModel)]="selectedWeek"
+              (change)="onWeekChange($event)"
+            >
+              <option value="1">ပထမပတ်</option>
+              <option value="2">ဒုတိယပတ်</option>
+              <option value="3">တတိယပတ်</option>
+              <option value="4">စတုတ္ထပတ်</option>
+              <option value="5">ပဉ္စမပတ်</option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="fromdate" class="form-label">နေ့စွဲ (မှ)</label>
+            <div class="input-group">
+              <input
+                [(ngModel)]="selectedFromDate"
+                id="fromdate"
+                type="text"
+                class="form-control form-control-sm text-center"
+                placeholder=""
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="col-3">
+            <label for="todate" class="form-label">နေ့စွဲ (သို့)</label>
+            <div class="input-group">
+              <input
+                [(ngModel)]="selectedToDate"
+                id="todate"
+                type="text"
+                class="form-control form-control-sm text-center"
+                placeholder=""
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-xl-2 d-flex align-items-end">
+        <div class="col-lg-12 col-xl-12 d-flex justify-content-start">
+          <button
+            id="btnSave"
+            type="button"
+            class="btn btn-sm btn-success w150 mr2"
+            (click)="saveShowPlan()"
+          >
+            ဒေတာ သိမ်းဆည်းမည်
+          </button>
+        </div>
+      </div>
+    </div>
+    <hr />
+    <div class="row mb-2 d-flex justify-content-between align-items-center">
+      <div class="col-auto">
+        <label class="form-label"
+          >စုစုပေါင်း - {{ getTotalSelectedCount() }} ရုံ</label
+        >
+      </div>
+      <div class="col-auto">
+        <button
+          id="btnSave"
+          type="button"
+          class="btn btn-sm btn-primary w150px mr2"
+        >
+          Print ထုတ်ရန်
+        </button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover table-striped table-bordered">
+        <thead>
+          <tr>
+            <th class="text-center">
+              <input
+                type="checkbox"
+                [(ngModel)]="selectAll"
+                (ngModelChange)="checkAll()"
+              />
+            </th>
+            <th class="text-center">စဉ်</th>
+            <th>ရုံအမည်</th>
+            <th>မြို့</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let showplan of showplanList; let i = index">
+            <!-- Group Title Row (only when category changes) -->
+            <tr
+              *ngIf="
+                i === 0 ||
+                showplanList[i - 1].CategoryCD !== showplan.CategoryCD
+              "
+              class="category-row"
+            >
+              <td colspan="4" class="fw-bold">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="categorySelectStatus[showplan.CategoryCD]"
+                  (change)="toggleCategorySelection(showplan.CategoryCD)"
+                />
+                {{ showplan.CategoryNameEng }} (ပြသသည့်ရုံ
+                {{ getTotalCount(showplan.CategoryCD) }}) ရုံ
+              </td>
+            </tr>
+
+            <!-- Data Rows -->
+            <tr>
+              <td class="text-center">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="showplan.IsShow"
+                  (ngModelChange)="checkChange(showplan)"
+                />
+              </td>
+              <td class="text-center">{{ i + 1 }}</td>
+              <td>{{ showplan.CinemaNameMM }}</td>
+              <td>{{ showplan.CityName }}</td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

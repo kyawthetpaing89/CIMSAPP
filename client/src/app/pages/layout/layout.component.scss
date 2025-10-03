@@ -1,0 +1,40 @@
+.nav-bg {
+  background: #000000; /* fallback for old browsers */
+  background: -webkit-linear-gradient(
+    to bottom,
+    #f8f8f8,
+    #000000
+  ); /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(
+    to bottom,
+    #434343,
+    #000000
+  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.nav-bg a {
+  color: white;
+}
+
+.my-profile {
+  background: #000000;
+  background: -webkit-linear-gradient(to bottom, #434343, #000000);
+  background: linear-gradient(to bottom, #434343, #000000);
+}
+
+.my-profile .dropdown-item:hover {
+  background: #232323 !important;
+  background: -webkit-linear-gradient(to bottom, #434343, #232323) !important;
+  background: linear-gradient(to bottom, #434343, #232323) !important;
+  cursor: pointer;
+}
+
+.nav-right {
+  min-width: 150px;
+  text-align: right;
+}
+
+.router-link-active {
+  color: #bba6e9 !important; /* Change text color */
+  font-weight: bold; /* Make it bold */
+}
