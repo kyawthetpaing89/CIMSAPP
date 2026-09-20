@@ -13,11 +13,27 @@ export class MovieService {
     return this.apiservice.request(ApiUrls.endpoints.movie_get, 'POST', model);
   }
 
+  movieprocess(model: any): Observable<any> {
+    return this.apiservice.request(
+      ApiUrls.endpoints.movie_process,
+      'POST',
+      model,
+    );
+  }
+
+  movieactiveflgchange(model: any): Observable<any> {
+    return this.apiservice.request(
+      ApiUrls.endpoints.movie_activeflgchange,
+      'POST',
+      model,
+    );
+  }
+
   getshowplan(model: any): Observable<any> {
     return this.apiservice.request(
       ApiUrls.endpoints.movie_getshowplan,
       'POST',
-      model
+      model,
     );
   }
 
@@ -25,7 +41,7 @@ export class MovieService {
     return this.apiservice.request(
       ApiUrls.endpoints.movie_getincomeshowplan,
       'POST',
-      model
+      model,
     );
   }
 
@@ -33,7 +49,7 @@ export class MovieService {
     return this.apiservice.request(
       ApiUrls.endpoints.movie_incomeprocess,
       'POST',
-      model
+      model,
     );
   }
 
@@ -41,7 +57,7 @@ export class MovieService {
     return this.apiservice.request(
       ApiUrls.endpoints.movie_getshowplandetail,
       'POST',
-      model
+      model,
     );
   }
 
@@ -49,7 +65,31 @@ export class MovieService {
     return this.apiservice.request(
       ApiUrls.endpoints.movie_showplanprocess,
       'POST',
-      model
+      model,
+    );
+  }
+
+  movieexpensesprocess(model: any): Observable<any> {
+    return this.apiservice.request(
+      ApiUrls.endpoints.movie_expensesprocess,
+      'POST',
+      model,
+    );
+  }
+
+  getmovieexpenses(model: any): Observable<any> {
+    return this.apiservice.request(
+      ApiUrls.endpoints.movie_getmovieexpenses,
+      'POST',
+      model,
+    );
+  }
+
+  getmovieexpensesdetail(model: any): Observable<any> {
+    return this.apiservice.request(
+      ApiUrls.endpoints.movie_getmovieexpensesdetail,
+      'POST',
+      model,
     );
   }
 
@@ -57,7 +97,7 @@ export class MovieService {
     return this.apiservice.request(
       ApiUrls.endpoints.movie_incomebygroup,
       'POST',
-      model
+      model,
     );
   }
 }

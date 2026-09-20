@@ -4,6 +4,9 @@ import { MovieIncomeentryComponent } from './pages/movie/movie-incomeentry/movie
 import { LayoutComponent } from './pages/layout/layout.component';
 import { MoviereportComponent } from './pages/report/moviereport/moviereport.component';
 import { MovieShowlistComponent } from './pages/movie/movie-showlist/movie-showlist.component';
+import { MovieListComponent } from './pages/movie/movie-list/movie-list.component';
+import { MovieExpenseDetailComponent } from './pages/movie/movie-expense-detail/movie-expense-detail.component';
+import { MovieExpenseComponent } from './pages/movie/movie-expense/movie-expense.component';
 
 export const routes: Routes = [
   {
@@ -12,6 +15,9 @@ export const routes: Routes = [
     children: [
       { path: 'incomeentry', component: MovieIncomeentryComponent },
       { path: 'showlist', component: MovieShowlistComponent },
+      { path: 'movielist', component: MovieListComponent },
+      { path: 'movieexpense', component: MovieExpenseComponent },
+      { path: 'movieexpensedetail', component: MovieExpenseDetailComponent },
     ],
   },
   {

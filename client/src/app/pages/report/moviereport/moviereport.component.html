@@ -17,6 +17,7 @@
               (change)="onTypeChange($event)"
             >
               <option value="1">တစ်နေ့စာ ဝင်ငွေစာရင်း</option>
+              <option value="5">တစ်နေ့စာ ဝင်ငွေစာရင်း(Group)</option>
               <option value="2">တစ်ပတ်စာ group</option>
               <option value="3">တစ်ပတ်စာ ပြသမည့် ရုံစာရင်း</option>
               <option value="4">Group အလိုက် ထုတ်ရန်</option>
@@ -29,8 +30,8 @@
               class="form-select form-select-sm"
               (change)="onMovieChange($event)"
             >
-              <option *ngFor="let movie of movieList" [value]="movie.movieCD">
-                {{ movie.movieName }}
+              <option *ngFor="let movie of movieList" [value]="movie.MovieCD">
+                {{ movie.MovieName }}
               </option>
             </select>
           </div>
@@ -124,21 +125,25 @@
       </div>
     </div>
     <hr class="no-print" />
-    <div *ngIf="selectedType === '1'" id="divdaily" class="row mb-5">
+    <div
+      *ngIf="selectedType === '1' || selectedType === '5'"
+      id="divdaily"
+      class="row mb-5"
+    >
       <div class="manager-info mb5 d-flex justify-content-end">
         <div class="text-left">
           <p>
             ဦးဌေးအောင် (မဟာရန်ကုန် ၊ အောက်မြန်မာပြည် ၊ ရုပ်ရှင် ပြသရေးမန်နေဂျာ)
           </p>
           <p>
-            <label class="prefix">(ရုံးခန်း)</label>- အမှတ်(၂၂၂) ၊
-            ပထမထပ်(၃၇)လမ်း(အထက်)၊ ရန်ကုန်မြို့
+            <label class="prefix">(ရုံးခန်း)</label>- အမှတ်(၂၀၈) ၊ အခန်း(၂)
+            ပထမထပ် (၃၆)လမ်း(အထက်)၊ ရန်ကုန်မြို့
           </p>
           <p>ဖုန်း : 09-5113818</p>
         </div>
       </div>
 
-      <div class="card card-detail">
+      <div *ngIf="selectedType === '1'" class="card card-detail">
         <h5 class="card-header">
           {{ selectedDate }} - တစ်ရုံချင်း ဝင်ငွေစာရင်း
         </h5>
@@ -290,7 +295,7 @@
           </table>
         </div>
       </div>
-      <hr class="divider" />
+      <hr *ngIf="selectedType === '1'" class="divider" />
       <div class="card card-detail">
         <h5 class="card-header">
           {{ selectedDate }} - Group အလိုက် ဝင်ငွေစာရင်း
@@ -311,7 +316,7 @@
                 <td>{{ group.CategoryName }}</td>
                 <td class="text-end">{{ group.TotalCount }}</td>
                 <td class="text-end">
-                  {{ group.TotalIncome | number : "1.0-0" }}
+                  {{ group.TotalIncome | number: "1.0-0" }}
                 </td>
               </tr>
             </tbody>
@@ -325,8 +330,8 @@
           </table>
         </div>
       </div>
-      <hr class="divider" />
-      <div class="card card-detail">
+      <hr *ngIf="selectedType === '1'" class="divider" />
+      <div *ngIf="selectedType === '1'" class="card card-detail">
         <h5 class="card-header">
           {{ selectedWeekName }} ရက်အလိုက် စာရင်းချုပ်
         </h5>
@@ -602,7 +607,7 @@
               <tr *ngFor="let data of movieincomeByGroupList; let i = index">
                 <td class="text-center">{{ i + 1 }}</td>
                 <td>{{ data.CinemaName }}</td>
-                <td class="text-end">{{ data.Total | number : "1.0-0" }}</td>
+                <td class="text-end">{{ data.Total | number: "1.0-0" }}</td>
               </tr>
               <tr class="footer-row">
                 <td colspan="2" class="text-end">စုစုပေါင်းရငွေ</td>

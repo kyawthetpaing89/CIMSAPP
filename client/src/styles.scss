@@ -54,3 +54,50 @@ body {
     background-color: white;
   }
 }
+
+.table-sm > :not(caption) > * > * {
+  padding: 7px !important;
+}
+
+.action-icon {
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.action-icon:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+.table-responsive-scroll {
+  max-height: 700px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.table-header th {
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 10;
+  box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.mat-mdc-dialog-title {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 1px !important;
+}
+
+.mat-mdc-dialog-content {
+  padding-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+mat-dialog-actions {
+  justify-content: flex-end !important;
+  padding: 1rem !important;
+  border-top: 1px solid var(--label-color) !important;
+  gap: 5px;
+}

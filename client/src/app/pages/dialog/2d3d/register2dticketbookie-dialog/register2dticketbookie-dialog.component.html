@@ -1,0 +1,77 @@
+<form autocomplete="off">
+  <h3 mat-dialog-title>
+    <span>2D တင်ရန်</span>
+    <a (click)="closeDialog()" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </a>
+  </h3>
+  <mat-dialog-content>
+    <div class="divtable">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>နံပတ်</th>
+            <th class="text-end">Amount</th>
+            <th class="text-end">Total</th>
+            <th class="text-end">HA</th>
+            <th class="text-end">စတီး</th>
+            <th class="text-end">စန္ဒာမင်း</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let d of ticketList.details"
+            [ngClass]="{ 'error-row': d.hasError }"
+          >
+            <td>{{ d.NumDesc?.replace("-", "") }}</td>
+            <td class="text-end">{{ d.Amount | number }}</td>
+            <td class="text-end">{{ d.TotalAmount | number }}</td>
+            <td>
+              <input
+                type="text"
+                class="form-control form-control-sm text-end"
+                name="ha"
+                [(ngModel)]="d.haAmount"
+              />
+            </td>
+            <td>
+              <input
+                type="text"
+                class="form-control form-control-sm text-end"
+                name="steel"
+                [(ngModel)]="d.steelAmount"
+              />
+            </td>
+            <td>
+              <input
+                type="text"
+                class="form-control form-control-sm text-end"
+                name="sandar"
+                [(ngModel)]="d.sandarAmount"
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button
+      id="btncancel"
+      type="button"
+      (click)="closeDialog()"
+      class="btn w100 btn-dark btn-sm"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      id="btnSave"
+      class="btn w100 btn-sm btn-primary"
+      (click)="save()"
+      [disabled]="isSubmitting"
+    >
+      ဒေတာသိမ်းမည်
+    </button>
+  </mat-dialog-actions>
+</form>

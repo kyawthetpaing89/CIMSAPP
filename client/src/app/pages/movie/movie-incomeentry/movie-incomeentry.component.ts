@@ -53,14 +53,15 @@ export class MovieIncomeentryComponent {
 
   getMovie() {
     const _model = {
-      ShowYear: new Date().getFullYear(),
+      ActiveFlg: '1',
     };
 
     this.movieservice.get(_model).subscribe({
       next: (response) => {
         if (response.status) {
+          debugger;
           this.movieList = response.data;
-          this.selectedMovie = this.movieList[0].movieCD;
+          this.selectedMovie = this.movieList[0].MovieCD;
 
           this.getShowPlan();
         }

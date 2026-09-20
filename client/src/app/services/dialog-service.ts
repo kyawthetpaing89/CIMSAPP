@@ -1,6 +1,7 @@
 import { MatDialog } from '@angular/material/dialog';
 import { AlertComponent } from '../pages/dialog/alert/alert.component';
 import { inject, Injectable } from '@angular/core';
+import { ConfirmComponent } from '../pages/dialog/confirm/confirm.component';
 
 @Injectable({
   providedIn: 'root', // Ensures this service is available globally
@@ -46,5 +47,19 @@ export class DialogService {
     this.dialog.open(AlertComponent, {
       data: { title: 'Error', htmlContent },
     });
+  }
+
+  showConfirm(
+    title: string,
+    message: string,
+    confirmText: string = 'Yes',
+    cancelText: string = 'No'
+  ) {
+    const dialogRef = this.dialog.open(ConfirmComponent, {
+      data: { title, message, confirmText, cancelText },
+      width: '400px',
+      disableClose: true,
+    });
+    return dialogRef.afterClosed(); // returns Observable<boolean>
   }
 }

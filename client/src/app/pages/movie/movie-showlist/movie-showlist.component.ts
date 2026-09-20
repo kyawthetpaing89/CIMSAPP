@@ -63,7 +63,7 @@ export class MovieShowlistComponent {
 
   getMovie() {
     const _model = {
-      ShowYear: new Date().getFullYear(),
+      ActiveFlg: '1',
     };
 
     this.movieservice.get(_model).subscribe({
@@ -71,7 +71,7 @@ export class MovieShowlistComponent {
         if (response.status) {
           this.movieList = response.data;
           if (this.movieList.length > 0) {
-            this.selectedMovie = this.movieList[0].movieCD;
+            this.selectedMovie = this.movieList[0].MovieCD;
           }
           this.loadMovieShowPlanDetail();
         }

@@ -3,8 +3,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using server.Data;
 using server.Services;
+using server.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSignalR();
 
 var secretKey = builder.Configuration["JwtSettings:SecretKey"];
 
@@ -80,6 +82,7 @@ app.UseAuthorization();
 
 // Map API controllers
 app.MapControllers();
+app.MapHub<TicketHub>("/hubs/ticket");
 
 // Fallback to Angular's index.html for all other routes
 app.MapFallbackToFile("index.html"); // Corrected path to index.html within wwwroot

@@ -1,0 +1,28 @@
+.expense-button-list {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.expense-button-list button {
+  font-size: 13px;
+  padding: 7px 15px;
+  border-radius: 5px;
+  white-space: normal;
+  min-width: 100px;
+}
+
+.expense-button-list button:hover {
+  opacity: 0.85;
+}
+
+td {
+  vertical-align: middle !important;
+}
+
+.save-button {
+  position: sticky;
+  bottom: 10px;
+  text-align: right;
+  padding-top: 10px;
+}

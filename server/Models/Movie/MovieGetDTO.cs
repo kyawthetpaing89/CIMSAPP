@@ -4,6 +4,6 @@ namespace server.Models.Movie
 {
     public class MovieGetDTO
     {
-        public int? ShowYear { get; set; }
+        public string? ActiveFlg { get; set; } = null;
     }
 }

@@ -1,0 +1,52 @@
+<form autocomplete="off">
+  <h3 mat-dialog-title>
+    <span>2D တင်ရန်</span>
+    <a (click)="closeDialog()" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </a>
+  </h3>
+  <mat-dialog-content>
+    <div class="row">
+      <div class="col-lg-12 col-xl-12 mb-3">
+        <label for="txtClientID" class="form-label">ရုပ်ရှင် အမည်</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          id="txtMovieName"
+          [(ngModel)]="moviename"
+          name="txtMovieName"
+          tabindex="-1"
+        />
+      </div>
+      <div class="col-lg-12 col-xl-12 mb-3 d-flex align-items-center">
+        <label class="form-label me-2 mb-0" for="chkActiveFlg">Active</label>
+        <input
+          id="chkActiveFlg"
+          type="checkbox"
+          [(ngModel)]="activeflg"
+          name="activeflg"
+        />
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button
+      id="btncancel"
+      type="button"
+      (click)="closeDialog()"
+      class="btn w100 btn-dark btn-sm"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      id="btnSave"
+      class="btn w100 btn-sm"
+      class="btn-success"
+      (click)="save()"
+      [disabled]="isSubmitting"
+    >
+      "ဒေတာသိမ်းမည်"
+    </button>
+  </mat-dialog-actions>
+</form>

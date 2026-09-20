@@ -119,15 +119,15 @@ export class MoviereportComponent {
 
   getMovie() {
     const _model = {
-      ShowYear: new Date().getFullYear(),
+      ActiveFlg: '1',
     };
 
     this.movieservice.get(_model).subscribe({
       next: (response) => {
         if (response.status) {
           this.movieList = response.data;
-          this.selectedMovie = this.movieList[0].movieCD;
-          this.selectedMovieName = this.movieList[0].movieName;
+          this.selectedMovie = this.movieList[0].MovieCD;
+          this.selectedMovieName = this.movieList[0].MovieName;
           this.getShowPlan();
         }
       },
@@ -197,7 +197,7 @@ export class MoviereportComponent {
 
   bindShowDate() {
     var result = this.movieshowPlanList.find(
-      (movie) => movie.WeekNo === this.selectedWeek
+      (movie) => movie.WeekNo === this.selectedWeek,
     );
 
     const fromDate = new Date(result.FromDate);
@@ -242,7 +242,7 @@ export class MoviereportComponent {
   getTitle2(): string {
     var result = '';
 
-    if (this.selectedType === '1') {
+    if (this.selectedType === '1' || this.selectedType === '5') {
       result =
         this.selectedWeekName +
         ' ( ' +
@@ -251,7 +251,7 @@ export class MoviereportComponent {
         ' ဝင်ငွေ စာရင်း';
     } else if (this.selectedType === '2') {
       var data = this.movieshowPlanList.find(
-        (movie) => movie.WeekNo === this.selectedWeek
+        (movie) => movie.WeekNo === this.selectedWeek,
       );
 
       const fromDate = new Date(data.FromDate);
@@ -269,7 +269,7 @@ export class MoviereportComponent {
         ' ) ရုံအုပ်စုလိုက် ဝင်ငွေစာရင်း';
     } else if (this.selectedType === '3') {
       var data = this.movieshowPlanList.find(
-        (movie) => movie.WeekNo === this.selectedWeek
+        (movie) => movie.WeekNo === this.selectedWeek,
       );
 
       const fromDate = new Date(data.FromDate);
@@ -328,7 +328,7 @@ export class MoviereportComponent {
   }
 
   loadDetail() {
-    if (this.selectedType === '1') {
+    if (this.selectedType === '1' || this.selectedType === '5') {
       document.title = `${this.selectedMovieName} - ${this.selectedDate} နေ့ ဝင်ငွေ စာရင်း`;
       this.getTotalIncomeByCategory();
       this.getTotalIncomeByDay();
@@ -370,14 +370,14 @@ export class MoviereportComponent {
 
   getFilteredShowPlanByCategory(categoryCD: string): any[] {
     return this.movieShowPlanDetail.filter(
-      (m) => m.CategoryCD === categoryCD && m.IsShow === true
+      (m) => m.CategoryCD === categoryCD && m.IsShow === true,
     );
   }
 
   getUniqueCategories() {
     return this.movieShowPlanDetail.filter(
       (category, index, self) =>
-        index === self.findIndex((c) => c.CategoryCD === category.CategoryCD)
+        index === self.findIndex((c) => c.CategoryCD === category.CategoryCD),
     );
   }
 
@@ -390,7 +390,7 @@ export class MoviereportComponent {
 
     this.getUniqueCategories().forEach((category, index) => {
       const movieCount = this.getFilteredShowPlanByCategory(
-        category.CategoryCD
+        category.CategoryCD,
       ).length;
 
       if (movieCount === 0) {
@@ -409,7 +409,7 @@ export class MoviereportComponent {
 
   getMoviesByCategory(categoryCD: string): any[] {
     return this.movieincomeShowPlanList.filter(
-      (movie) => movie.CategoryCD === categoryCD
+      (movie) => movie.CategoryCD === categoryCD,
     );
   }
 
@@ -419,7 +419,7 @@ export class MoviereportComponent {
 
     const index =
       this.movieshowPlanDateList.findIndex(
-        (date) => date === this.selectedDate
+        (date) => date === this.selectedDate,
       ) + 1;
 
     let totalIncome = 0;
@@ -455,7 +455,7 @@ export class MoviereportComponent {
   getCategory(): void {
     this.movieCategoryList = [
       ...new Map(
-        this.movieincomeShowPlanList.map((item) => [item.CategoryCD, item])
+        this.movieincomeShowPlanList.map((item) => [item.CategoryCD, item]),
       ).values(),
     ];
   }
@@ -474,7 +474,7 @@ export class MoviereportComponent {
 
       // Check if the category already exists in movieincomeByGroup
       let groupIndex = this.movieincomeByGroup.findIndex(
-        (g) => g.CategoryCD === item.CategoryCD
+        (g) => g.CategoryCD === item.CategoryCD,
       );
 
       if (groupIndex !== -1) {
@@ -495,7 +495,7 @@ export class MoviereportComponent {
 
   getFilteredMoviesByCategory(categoryCD: string): any[] {
     return this.movieincomeCategoryList.filter(
-      (m) => m.CategoryCD === categoryCD
+      (m) => m.CategoryCD === categoryCD,
     );
   }
 
@@ -503,7 +503,7 @@ export class MoviereportComponent {
     this.movieincomeByDay = [];
 
     const index = this.movieshowPlanDateList.findIndex(
-      (date) => date === this.selectedDate
+      (date) => date === this.selectedDate,
     );
     if (index === 0) return;
 
@@ -549,7 +549,7 @@ export class MoviereportComponent {
   getincomebygroupTotal(type: number): string {
     const total = this.movieincomeByGroupList?.reduce(
       (sum, item) => sum + Number(item.Total || 0),
-      0
+      0,
     );
 
     if (type === 1) {
@@ -567,7 +567,7 @@ export class MoviereportComponent {
     }
 
     return this.movieincomeShowPlanList.filter(
-      (m) => m.CategoryCD === categoryCD
+      (m) => m.CategoryCD === categoryCD,
     ).length;
   }
 
@@ -580,7 +580,7 @@ export class MoviereportComponent {
           (typeof m.TotalIncome === 'string'
             ? parseFloat(m.TotalIncome.replace(/,/g, ''))
             : m.TotalIncome || 0),
-        0
+        0,
       ); // Convert strings to numbers
 
     return total.toLocaleString(); // Format result with thousand separator
@@ -589,7 +589,7 @@ export class MoviereportComponent {
   getDateCount(): number {
     return (
       this.movieshowPlanDateList.findIndex(
-        (date) => date === this.selectedDate
+        (date) => date === this.selectedDate,
       ) + 1
     );
   }
@@ -603,7 +603,7 @@ export class MoviereportComponent {
           (typeof m[day] === 'string'
             ? parseFloat(m[day].replace(/,/g, '')) // Convert comma-separated strings to numbers
             : m[day] || 0),
-        0
+        0,
       );
 
     return total.toLocaleString(); // Return with thousand separators
@@ -618,7 +618,7 @@ export class MoviereportComponent {
           (typeof m[col] === 'string'
             ? parseFloat(m[col].replace(/,/g, '')) // Convert comma-separated strings to numbers
             : m[col] || 0),
-        0
+        0,
       );
 
     return total.toLocaleString(); // Return with thousand separators
@@ -626,7 +626,7 @@ export class MoviereportComponent {
 
   getFooterTotalYesterday(): string {
     const index = this.movieshowPlanDateList.findIndex(
-      (date) => date === this.selectedDate
+      (date) => date === this.selectedDate,
     );
     if (index === 0) return '0';
 
@@ -636,7 +636,7 @@ export class MoviereportComponent {
   getFooterTotalToday(): string {
     const index =
       this.movieshowPlanDateList.findIndex(
-        (date) => date === this.selectedDate
+        (date) => date === this.selectedDate,
       ) + 1;
 
     return this.getFooterTotal(`Day${index}Total`);

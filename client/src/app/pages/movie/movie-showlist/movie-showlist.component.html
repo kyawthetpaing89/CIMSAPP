@@ -1,5 +1,5 @@
 <div class="card">
-  <h5 class="card-header">ဝင်ငွေစာရင်း</h5>
+  <h5 class="card-header">ပြသမည့် ရုံများ</h5>
   <div class="card-body">
     <div class="row">
       <div class="col-lg-9 col-xl-10">
@@ -11,8 +11,8 @@
               class="form-select form-select-sm"
               (change)="onMovieChange($event)"
             >
-              <option *ngFor="let movie of movieList" [value]="movie.movieCD">
-                {{ movie.movieName }}
+              <option *ngFor="let movie of movieList" [value]="movie.MovieCD">
+                {{ movie.MovieName }}
               </option>
             </select>
           </div>
@@ -29,6 +29,9 @@
               <option value="3">တတိယပတ်</option>
               <option value="4">စတုတ္ထပတ်</option>
               <option value="5">ပဉ္စမပတ်</option>
+              <option value="5">ပဉ္စမပတ်</option>
+              <option value="6">ဆဌမပတ်</option>
+              <option value="7">သတ္တမပတ်</option>
             </select>
           </div>
           <div class="col-3">

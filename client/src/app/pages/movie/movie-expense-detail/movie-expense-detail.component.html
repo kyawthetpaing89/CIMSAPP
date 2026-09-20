@@ -1,0 +1,308 @@
+<div class="card">
+  <h5 class="card-header">ရုပ်ရှင် ပြသစရိတ်</h5>
+
+  <div class="card-body">
+    <div class="row">
+      <!-- LEFT SIDE -->
+      <div class="col-lg-4 col-xl-4">
+        <div class="expense-button-list">
+          <!-- Fixed Buttons -->
+          <h6 class="mb-2">အခြားစရိတ်များ</h6>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('ဘနိိုင််းဆိိုင်မှ ဘနိိုင််းသယ်စရိတ်')"
+            >
+              ဘနိိုင််းဆိိုင်မှ ဘနိိုင််းသယ်စရိတ်
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="
+                selectExpense('အထက်မြန်မာပြည် တစ်ခြားနယ်ရုံများ ဘနိုင်းပို့')
+              "
+            >
+              အထက်မြန်မာပြည် တစ်ခြားနယ်ရုံများ ဘနိုင်းပို့
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('တစ်ပြည်လုံး ဘနိုင်းရိုက် ကုန်ကျစရိတ်')"
+            >
+              တစ်ပြည်လုံး ဘနိုင်းရိုက် ကုန်ကျစရိတ်
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('Show ပွဲအတွက် ကန်တော့ပွဲ')"
+            >
+              Show ပွဲအတွက် ကန်တော့ပွဲ
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('ကိုပုလဲ ရုံဆင်ဘုတ်ချိတ်')"
+            >
+              ကိုပုလဲ ရုံဆင်ဘုတ်ချိတ်
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('(ပ) ပတ်')"
+            >
+              (ပ) ပတ်
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('(ဒု) ပတ်')"
+            >
+              (ဒု) ပတ်
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('ကိုယ်စားလှယ်')"
+            >
+              ကိုယ်စားလှယ်
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('(၂ရုံ)ကိုယ်စားလှယ်')"
+            >
+              (၂ရုံ)ကိုယ်စားလှယ်
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="selectExpense('ညပွဲ ဦးဌေးအောင် အဖွဲ့ပြန်စရိတ်')"
+            >
+              ညပွဲ ဦးဌေးအောင် အဖွဲ့ပြန်စရိတ်
+            </button>
+          </div>
+
+          <hr />
+
+          @for (category of objectKeys(groupedCinemaList); track category) {
+            <h6 class="mb-2 mt-2">
+              {{ category }}
+            </h6>
+
+            <div class="d-flex flex-wrap gap-2">
+              @for (cinema of groupedCinemaList[category]; track $index) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-secondary"
+                  (click)="selectExpense(cinema.CinemaName)"
+                >
+                  {{ cinema.CinemaName }}
+                </button>
+              }
+            </div>
+
+            <hr />
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="col-lg-8 col-xl-8">
+        <div class="row g-2 mb-2">
+          <!-- Movie -->
+          <div class="col-md-4">
+            <label class="form-label">ရုပ်ရှင်</label>
+            <select
+              class="form-select form-select-sm"
+              [(ngModel)]="selectedMovie"
+            >
+              @for (movie of movieList; track $index) {
+                <option [value]="movie.MovieCD">
+                  {{ movie.MovieName }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <!-- Record Date -->
+          <div class="col-md-4">
+            <label for="recorddate" class="form-label">စာရင်းသွင်းနေ့စွဲ</label>
+            <input
+              id="recorddate"
+              type="text"
+              class="form-control form-control-sm text-center"
+              [(ngModel)]="recordDate"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Remark -->
+          <div class="col-md-4">
+            <label class="form-label">မှတ်ချက်</label>
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              [(ngModel)]="remark"
+            />
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="card">
+          <h5 class="card-header">ရုပ်ရှင် ပြသစရိတ် အသေးစိတ်</h5>
+
+          <div class="card-body">
+            <div class="row g-2 mb-2">
+              <div class="col-3">
+                <label for="fromdate" class="form-label">နေ့စွဲ (မှ)</label>
+                <div class="input-group">
+                  <input
+                    [(ngModel)]="selectedFromDate"
+                    id="fromdate"
+                    type="text"
+                    class="form-control form-control-sm text-center"
+                    placeholder=""
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="col-3">
+                <label for="todate" class="form-label">နေ့စွဲ (သို့)</label>
+                <div class="input-group">
+                  <input
+                    [(ngModel)]="selectedToDate"
+                    id="todate"
+                    type="text"
+                    class="form-control form-control-sm text-center"
+                    placeholder=""
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <!-- Amount -->
+              <div class="col-md-4">
+                <label class="form-label">သင့်ငွေ</label>
+                <input
+                  type="number"
+                  class="form-control form-control-sm text-end"
+                  [(ngModel)]="expenseAmount"
+                />
+              </div>
+            </div>
+
+            <!-- Text -->
+            <div class="mb-2">
+              <label class="form-label">အကြောင်းအရာ</label>
+
+              <textarea
+                class="form-control"
+                rows="4"
+                [(ngModel)]="expenseText"
+              ></textarea>
+            </div>
+
+            <div class="text-end">
+              <button
+                type="button"
+                class="btn btn-primary btn-sm w150px"
+                (click)="addExpense()"
+                [disabled]="!expenseText.trim()"
+              >
+                စာရင်းသွင်းမည်
+              </button>
+            </div>
+
+            <hr />
+
+            <!-- Table -->
+            <div class="mt-3">
+              <table class="table table-bordered table-sm">
+                <thead>
+                  <tr>
+                    <th class="text-center">နေ့စွဲ</th>
+                    <th>အကြောင်းအရာ</th>
+                    <th class="text-end">သင့်ငွေ</th>
+                    <th style="width: 60px"></th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (expense of expenseList; track $index) {
+                    <tr>
+                      <td class="text-center">
+                        {{ expense.fromDate }}
+                        @if (expense.toDate) {
+                          - {{ expense.toDate }}
+                        }
+                      </td>
+
+                      <td>
+                        {{ expense.text }}
+                      </td>
+
+                      <td class="text-end">
+                        {{ expense.amount | number: "1.0-0" }}
+                      </td>
+
+                      <td class="text-center">
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-danger"
+                          (click)="deleteExpense($index)"
+                        >
+                          <i class="material-icons">delete</i>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+
+                  @if (expenseList.length === 0) {
+                    <tr>
+                      <td colspan="4" class="text-center">No data</td>
+                    </tr>
+                  }
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th colspan="2" class="text-end">စုစုပေါင်း</th>
+                    <th class="text-end">
+                      {{ totalAmount | number: "1.0-0" }}
+                    </th>
+                    <th></th>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <div class="save-button">
+                <button
+                  type="button"
+                  class="btn btn-success btn-sm w150px"
+                  (click)="saveMovieExpense()"
+                  [disabled]="
+                    !selectedMovie || !recordDate || expenseList.length === 0
+                  "
+                >
+                  သိမ်းမည်
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

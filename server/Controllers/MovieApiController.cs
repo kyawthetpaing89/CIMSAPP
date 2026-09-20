@@ -4,6 +4,7 @@ using server.Data;
 using server.Models;
 using server.Models.Movie;
 using server.Utilities;
+using static server.Models.MovieModel;
 
 namespace server.Controllers
 {
@@ -18,11 +19,97 @@ namespace server.Controllers
         public async Task<IActionResult> GetMovie([FromBody] MovieGetDTO movie)
         {
             var parameters = Converter.DtoToParam(movie);
-            var response = await _movieRepo.ExecAsync<MovieGetResponseDTO>("sp_Movie_Select", parameters, false);
+            var response = await _movieRepo.ExecAsync<object>("sp_Movie_Select", parameters, false);
 
             if (response.Status)
             {
                 return Ok(new ApiResponse<object>(true, "Movie found", response.Data));
+            }
+            else
+            {
+                return StatusCode(500, response);
+            }
+        }
+
+        [Authorize]
+        [HttpPost("movieprocess")]
+        public async Task<IActionResult> MovieProcess([FromBody] MovieProcessDTO movie)
+        {
+            var parameters = Converter.DtoToParam(movie);
+            var response = await _movieRepo.ExecAsync<object>("sp_Movie_Process", parameters, false);
+
+            if (response.Status)
+            {
+                return Ok(new ApiResponse<object>(true, "Success", response.Data));
+            }
+            else
+            {
+                return StatusCode(500, response);
+            }
+        }
+
+        [Authorize]
+        [HttpPost("getmovieexpenses")]
+        public async Task<IActionResult> GetMovieExpense([FromBody] MovieExpensesGetDTO movie)
+        {
+            var parameters = Converter.DtoToParam(movie);
+            var response = await _movieRepo.ExecAsync<object>("sp_MovieExpenses_Select", parameters, false);
+
+            if (response.Status)
+            {
+                return Ok(new ApiResponse<object>(true, "Movie found", response.Data));
+            }
+            else
+            {
+                return StatusCode(500, response);
+            }
+        }
+
+        [Authorize]
+        [HttpPost("getmovieexpensesdetail")]
+        public async Task<IActionResult> GetMovieExpenseDetail([FromBody] MovieExpensesDetailGetDTO movie)
+        {
+            var parameters = Converter.DtoToParam(movie);
+            var response = await _movieRepo.ExecAsync<object>("sp_MovieExpensesDetail_Select", parameters, false);
+
+            if (response.Status)
+            {
+                return Ok(new ApiResponse<object>(true, "Movie found", response.Data));
+            }
+            else
+            {
+                return StatusCode(500, response);
+            }
+        }
+
+        [Authorize]
+        [HttpPost("movieexpensesprocess")]
+        public async Task<IActionResult> MovieExpensesProcess([FromBody] MovieExpensesProcessDTO movie)
+        {
+            var parameters = Converter.DtoToParam(movie);
+            var response = await _movieRepo.ExecAsync<object>("sp_MovieExpenses_Process", parameters, false);
+
+            if (response.Status)
+            {
+                return Ok(new ApiResponse<object>(true, "Success", response.Data));
+            }
+            else
+            {
+                return StatusCode(500, response);
+            }
+        }
+
+
+        [Authorize]
+        [HttpPost("movieactiveflgchange")]
+        public async Task<IActionResult> MovieActiveFlgChange([FromBody] MovieActiveFlgChangeDTO movie)
+        {
+            var parameters = Converter.DtoToParam(movie);
+            var response = await _movieRepo.ExecAsync<object>("sp_Movie_ActiveFlgChange", parameters, false);
+
+            if (response.Status)
+            {
+                return Ok(new ApiResponse<object>(true, "Success", response.Data));
             }
             else
             {

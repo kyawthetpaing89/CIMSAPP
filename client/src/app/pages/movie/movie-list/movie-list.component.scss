@@ -1,0 +1,17 @@
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  text-transform: none; /* keep Myanmar text natural */
+  border-radius: 6px;
+  margin: 0 4px;
+
+  i.material-icons {
+    font-size: 18px;
+    vertical-align: middle;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

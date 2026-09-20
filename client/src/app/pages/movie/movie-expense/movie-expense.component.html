@@ -1,0 +1,66 @@
+<div class="card">
+  <h5 class="card-header">ရုပ်ရှင် ပြသစရိတ်</h5>
+
+  <div class="card-body">
+    <div class="text-end mb-2">
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-primary btn-action"
+        routerLink="/movie/movieexpensedetail"
+      >
+        <i class="material-icons">app_registration</i>
+        စာရင်းအသစ် ထည့်မည်
+      </button>
+    </div>
+    <div class="row">
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm">
+          <thead>
+            <tr>
+              <th>Movie</th>
+              <th class="text-center">နေ့စွဲ</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (expense of expenseList; track $index) {
+              <tr>
+                <td>
+                  {{ expense.MovieName }}
+                </td>
+                <td class="text-center">
+                  {{ expense.RecordDate | date: "dd-MM-yyyy" }}
+                </td>
+                <td class="text-center">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary btn-action"
+                    [routerLink]="['/movie/movieexpensedetail']"
+                    [queryParams]="{ id: expense.ID }"
+                  >
+                    <i class="material-icons">edit</i>
+                    ပြင်မည်
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary btn-action"
+                  >
+                    <i class="material-icons">print</i>
+                    print ထုတ်မည်
+                  </button>
+                </td>
+              </tr>
+            }
+
+            @if (expenseList.length === 0) {
+              <tr>
+                <td colspan="4" class="text-center">No data</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
