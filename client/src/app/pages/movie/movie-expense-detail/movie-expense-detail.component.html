@@ -5,118 +5,76 @@
     <div class="row">
       <!-- LEFT SIDE -->
       <div class="col-lg-4 col-xl-4">
-        <div class="expense-button-list">
-          <!-- Fixed Buttons -->
-          <h6 class="mb-2">အခြားစရိတ်များ</h6>
-
-          <div class="d-flex flex-wrap gap-2">
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('ဘနိိုင််းဆိိုင်မှ ဘနိိုင််းသယ်စရိတ်')"
-            >
-              ဘနိိုင််းဆိိုင်မှ ဘနိိုင််းသယ်စရိတ်
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="
-                selectExpense('အထက်မြန်မာပြည် တစ်ခြားနယ်ရုံများ ဘနိုင်းပို့')
-              "
-            >
-              အထက်မြန်မာပြည် တစ်ခြားနယ်ရုံများ ဘနိုင်းပို့
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('တစ်ပြည်လုံး ဘနိုင်းရိုက် ကုန်ကျစရိတ်')"
-            >
-              တစ်ပြည်လုံး ဘနိုင်းရိုက် ကုန်ကျစရိတ်
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('Show ပွဲအတွက် ကန်တော့ပွဲ')"
-            >
-              Show ပွဲအတွက် ကန်တော့ပွဲ
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('ကိုပုလဲ ရုံဆင်ဘုတ်ချိတ်')"
-            >
-              ကိုပုလဲ ရုံဆင်ဘုတ်ချိတ်
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('(ပ) ပတ်')"
-            >
-              (ပ) ပတ်
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('(ဒု) ပတ်')"
-            >
-              (ဒု) ပတ်
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('ကိုယ်စားလှယ်')"
-            >
-              ကိုယ်စားလှယ်
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('(၂ရုံ)ကိုယ်စားလှယ်')"
-            >
-              (၂ရုံ)ကိုယ်စားလှယ်
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              (click)="selectExpense('ညပွဲ ဦးဌေးအောင် အဖွဲ့ပြန်စရိတ်')"
-            >
-              ညပွဲ ဦးဌေးအောင် အဖွဲ့ပြန်စရိတ်
-            </button>
-          </div>
-
-          <hr />
-
-          @for (category of objectKeys(groupedCinemaList); track category) {
-            <h6 class="mb-2 mt-2">
-              {{ category }}
-            </h6>
+        <div class="expense-options-scroll">
+          <!-- Other expenses -->
+          <div class="mb-3">
+            <h6>အခြားစရိတ်များ</h6>
 
             <div class="d-flex flex-wrap gap-2">
-              @for (cinema of groupedCinemaList[category]; track $index) {
+              @for (expense of expenseOptions; track expense) {
                 <button
                   type="button"
-                  class="btn btn-sm btn-secondary"
+                  class="btn btn-sm btn-secondary expense-option"
+                  (click)="selectExpense(expense)"
+                >
+                  {{ expense }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Cinema expenses -->
+          <div>
+            <h6>ရုံအလိုက်စရိတ်များ</h6>
+
+            <!-- Filter -->
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label">Category</label>
+                <select
+                  class="form-select"
+                  [(ngModel)]="selectedCategory"
+                  (ngModelChange)="selectedCity = ''"
+                >
+                  <option value="">All Categories</option>
+
+                  @for (category of categories; track category) {
+                    <option [value]="category">
+                      {{ category }}
+                    </option>
+                  }
+                </select>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">City</label>
+                <select class="form-select" [(ngModel)]="selectedCity">
+                  <option value="">All Cities</option>
+
+                  @for (city of cities; track city) {
+                    <option [value]="city">
+                      {{ city }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <!-- Cinema buttons -->
+            <div class="d-flex flex-wrap gap-2">
+              @for (cinema of filteredCinemaList; track cinema.CinemaName) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-secondary expense-option"
                   (click)="selectExpense(cinema.CinemaName)"
                 >
                   {{ cinema.CinemaName }}
                 </button>
               }
             </div>
-
-            <hr />
-          }
+          </div>
         </div>
       </div>
-
       <!-- RIGHT SIDE -->
       <div class="col-lg-8 col-xl-8">
         <div class="row g-2 mb-2">
@@ -210,7 +168,7 @@
 
               <textarea
                 class="form-control"
-                rows="4"
+                rows="2"
                 [(ngModel)]="expenseText"
               ></textarea>
             </div>
@@ -244,9 +202,10 @@
                   @for (expense of expenseList; track $index) {
                     <tr>
                       <td class="text-center">
-                        {{ expense.fromDate }}
                         @if (expense.toDate) {
-                          - {{ expense.toDate }}
+                          {{ expense.fromDate }} - {{ expense.toDate }}
+                        } @else {
+                          {{ expense.fromDate }}
                         }
                       </td>
 

@@ -22,18 +22,30 @@ export class MovieExpenseDetailComponent {
   route = inject(ActivatedRoute);
 
   cinemaList: any[] = [];
-  groupedCinemaList: { [key: string]: any[] } = {};
-  objectKeys = Object.keys;
-
+  
   selectedFromDate: string = '';
   selectedToDate: string = '';
 
+  id = '';
   selectedMovie = '';
   recordDate = '';
   remark = '';
   mode = 'New';
 
   movieList: any[] = [];
+
+  expenseOptions = [
+    'ဘနိုင်းသယ်စရိတ်',
+    'အထက်မြန်မာပြည် တစ်ခြားနယ်ရုံများ ဘနိုင်းပို့',
+    'တစ်ပြည်လုံး ဘနိုင်းရိုက် ကုန်ကျစရိတ်',
+    'Show ပွဲအတွက် ကန်တော့ပွဲ',
+    'ကိုပုလဲ ရုံဆင်ဘုတ်ချိတ်',
+    '(ပ) ပတ်',
+    '(ဒု) ပတ်',
+    'ကိုယ်စားလှယ်',
+    '(၂ရုံ)ကိုယ်စားလှယ်',
+    'ညပွဲ ဦးဌေးအောင် အဖွဲ့ပြန်စရိတ်',
+  ];
 
   expenseText = '';
   expenseAmount: number | null = null;
@@ -43,6 +55,9 @@ export class MovieExpenseDetailComponent {
     text: string;
     amount: number | null;
   }[] = [];
+
+  selectedCategory = '';
+  selectedCity = '';
 
   constructor(private cdr: ChangeDetectorRef) {}
 
@@ -98,10 +113,12 @@ export class MovieExpenseDetailComponent {
 
             this.expenseList = data.map((item: any) => ({
               fromDate: this.formatDate(item.FromDate),
-              toDate: this.formatDate(item.ToDate),
+              toDate: item.ToDate ? this.formatDate(item.ToDate) : '',
               text: item.Title,
               amount: item.Amount,
             }));
+
+            this.sortExpenseList();
           }
         }
       },
@@ -132,21 +149,6 @@ export class MovieExpenseDetailComponent {
       next: (response) => {
         if (response.status) {
           this.cinemaList = response.data;
-
-          this.groupedCinemaList = this.cinemaList.reduce(
-            (groups: { [key: string]: any[] }, item: any) => {
-              const category = item.CategoryNameEng;
-
-              if (!groups[category]) {
-                groups[category] = [];
-              }
-
-              groups[category].push(item);
-
-              return groups;
-            },
-            {},
-          );
         }
       },
       error: (error) => {
@@ -174,6 +176,7 @@ export class MovieExpenseDetailComponent {
 
           const id = this.route.snapshot.queryParamMap.get('id');
           if (id) {
+            this.id = id;
             this.getMovieExpenseDetails(id);
             this.mode = 'Edit';
           }
@@ -187,6 +190,29 @@ export class MovieExpenseDetailComponent {
         this.dialogservice.showMessage('Error', htmlContent);
       },
     });
+  }
+
+  get filteredCinemaList(): any[] {
+    return this.cinemaList.filter(
+      (x) =>
+        (!this.selectedCategory ||
+          x.CategoryNameEng === this.selectedCategory) &&
+        (!this.selectedCity || x.CityName === this.selectedCity),
+    );
+  }
+
+  get categories(): string[] {
+    return [...new Set(this.cinemaList.map((x) => x.CategoryNameEng))];
+  }
+
+  get cities(): string[] {
+    let list = this.cinemaList;
+
+    if (this.selectedCategory) {
+      list = list.filter((x) => x.CategoryNameEng === this.selectedCategory);
+    }
+
+    return [...new Set(list.map((x) => x.CityName))];
   }
 
   selectExpense(text: string): void {
@@ -208,6 +234,8 @@ export class MovieExpenseDetailComponent {
       text: text,
       amount: this.expenseAmount,
     });
+
+    this.sortExpenseList();
 
     this.selectedFromDate = '';
     this.selectedToDate = '';
@@ -236,7 +264,7 @@ export class MovieExpenseDetailComponent {
     }
 
     const model = {
-      ID: '',
+      ID: this.id,
       MovieCD: this.selectedMovie,
       RecordDate: this.recordDate,
       ExpenseList: JSON.stringify(this.expenseList),
@@ -262,5 +290,11 @@ export class MovieExpenseDetailComponent {
         this.dialogservice.showMessage('Error', htmlContent);
       },
     });
+  }
+
+  sortExpenseList(): void {
+    this.expenseList.sort(
+      (a, b) => new Date(a.fromDate).getTime() - new Date(b.fromDate).getTime(),
+    );
   }
 }
