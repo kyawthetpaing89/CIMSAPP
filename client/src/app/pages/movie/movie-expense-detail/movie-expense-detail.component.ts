@@ -22,7 +22,7 @@ export class MovieExpenseDetailComponent {
   route = inject(ActivatedRoute);
 
   cinemaList: any[] = [];
-  
+
   selectedFromDate: string = '';
   selectedToDate: string = '';
 
@@ -148,7 +148,9 @@ export class MovieExpenseDetailComponent {
     this.cinemaservice.get(_model).subscribe({
       next: (response) => {
         if (response.status) {
-          this.cinemaList = response.data;
+          this.cinemaList = response.data.sort((a: any, b: any) =>
+            a.CinemaName.localeCompare(b.CinemaName),
+          );
         }
       },
       error: (error) => {

@@ -27,7 +27,9 @@ export class MovieExpenseComponent {
   }
 
   getMovieExpenseList() {
-    const _model = {};
+    const _model = {
+      MovieCD: null
+    };
 
     this.movieservice.getmovieexpenses(_model).subscribe({
       next: (response) => {

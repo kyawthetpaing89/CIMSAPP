@@ -21,6 +21,7 @@
               <option value="2">တစ်ပတ်စာ group</option>
               <option value="3">တစ်ပတ်စာ ပြသမည့် ရုံစာရင်း</option>
               <option value="4">Group အလိုက် ထုတ်ရန်</option>
+              <option value="5">ရုပ်ရှင် ပြသစရိတ်</option>
             </select>
           </div>
           <div class="col-3">
@@ -105,6 +106,22 @@
               >
                 <option *ngFor="let group of groupList" [value]="group.code">
                   {{ group.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-3" *ngIf="selectedType === '5'">
+            <label for="ddlgroup" class="form-label">ပြသစရိတ်</label>
+            <div class="input-group">
+              <select
+                id="ddlExpenses"
+                class="form-select form-select-sm"
+                [(ngModel)]="selectedExpense"
+                (change)="getexpensedetails()"
+              >
+                <option *ngFor="let expense of expenseList" [value]="expense.ID">
+                  {{ expense.DateRemark }}
                 </option>
               </select>
             </div>

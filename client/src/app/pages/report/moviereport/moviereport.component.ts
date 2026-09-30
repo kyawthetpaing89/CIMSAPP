@@ -44,6 +44,8 @@ export class MoviereportComponent {
   movieincomeByGroup: any[] = [];
   movieincomeByDay: any[] = [];
   movieincomeByGroupList: any[] = [];
+  expenseList: any[] = [];
+  expenseDetailList: any[] = [];
 
   movieCategoryList: any[] = [];
   movieincomeCategoryList: any[] = [];
@@ -64,6 +66,7 @@ export class MoviereportComponent {
   selectedFromDate: string = '';
   selectedToDate: string = '';
   selectedGroup: string = '01';
+  selectedExpense: string = '1';
 
   groupList = [
     { code: '01', name: 'Mingalar' },
@@ -111,6 +114,7 @@ export class MoviereportComponent {
   }
 
   onTypeChange(event: Event): void {
+    debugger;
     const selectElement = event.target as HTMLSelectElement;
     this.selectedType = selectElement.value;
 
@@ -128,6 +132,8 @@ export class MoviereportComponent {
           this.movieList = response.data;
           this.selectedMovie = this.movieList[0].MovieCD;
           this.selectedMovieName = this.movieList[0].MovieName;
+
+          this.getMovieExpenseList();
           this.getShowPlan();
         }
       },
@@ -139,6 +145,33 @@ export class MoviereportComponent {
         this.dialogservice.showMessage('Error', htmlContent);
       },
     });
+  }
+
+  getMovieExpenseList() {
+    const _model = {
+      MovieCD: this.selectedMovie,
+    };
+
+    this.movieservice.getmovieexpenses(_model).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.expenseList = response.data;
+
+          this.cdr.detectChanges();
+        }
+      },
+      error: (error) => {
+        const htmlContent = `
+        <p>${error.message || 'An unknown error occurred.'}</p>
+      `;
+
+        this.dialogservice.showMessage('Error', htmlContent);
+      },
+    });
+  }
+
+  getexpensedetails(){
+
   }
 
   getShowPlan() {
@@ -226,14 +259,14 @@ export class MoviereportComponent {
     return dateRange;
   }
 
-  formatDate(date: Date): string {
-    const options: { day: '2-digit'; month: 'short'; year: 'numeric' } = {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-    };
-    return date.toLocaleDateString('en-GB', options);
+  formatDate(d: Date): string {
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = d.toLocaleString('en-US', { month: 'short' });
+    const year = d.getFullYear();
+
+    return `${day} ${month} ${year}`;
   }
+
   // Utility function to strip the time part from a date
   stripTime(date: Date): Date {
     return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -309,6 +342,8 @@ export class MoviereportComponent {
       ShowDate: this.selectedDate,
       WeekNo: this.selectedWeek,
     };
+
+    debugger;
 
     this.movieservice.getincomeshowplan(_model).subscribe({
       next: (response) => {
