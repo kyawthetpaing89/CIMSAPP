@@ -21,7 +21,7 @@
               <option value="2">တစ်ပတ်စာ group</option>
               <option value="3">တစ်ပတ်စာ ပြသမည့် ရုံစာရင်း</option>
               <option value="4">Group အလိုက် ထုတ်ရန်</option>
-              <option value="5">ရုပ်ရှင် ပြသစရိတ်</option>
+              <option value="6">ရုပ်ရှင် ပြသစရိတ်</option>
             </select>
           </div>
           <div class="col-3">
@@ -36,7 +36,10 @@
               </option>
             </select>
           </div>
-          <div class="col-3" *ngIf="selectedType !== '4'">
+          <div
+            class="col-3"
+            *ngIf="selectedType !== '4' && selectedType !== '6'"
+          >
             <label for="ddlweekno" class="form-label">အပတ်စဉ်</label>
             <select
               id="ddlweekno"
@@ -111,16 +114,19 @@
             </div>
           </div>
 
-          <div class="col-3" *ngIf="selectedType === '5'">
+          <div class="col-3" *ngIf="selectedType === '6'">
             <label for="ddlgroup" class="form-label">ပြသစရိတ်</label>
             <div class="input-group">
               <select
                 id="ddlExpenses"
                 class="form-select form-select-sm"
                 [(ngModel)]="selectedExpense"
-                (change)="getexpensedetails()"
+                (change)="getMovieExpenseDetails()"
               >
-                <option *ngFor="let expense of expenseList" [value]="expense.ID">
+                <option
+                  *ngFor="let expense of expenseList"
+                  [value]="expense.ID"
+                >
                   {{ expense.DateRemark }}
                 </option>
               </select>
@@ -313,7 +319,10 @@
         </div>
       </div>
       <hr *ngIf="selectedType === '1'" class="divider" />
-      <div class="card card-detail">
+      <div
+        *ngIf="selectedType === '1' || selectedType === '5'"
+        class="card card-detail"
+      >
         <h5 class="card-header">
           {{ selectedDate }} - Group အလိုက် ဝင်ငွေစာရင်း
         </h5>
@@ -348,7 +357,10 @@
         </div>
       </div>
       <hr *ngIf="selectedType === '1'" class="divider" />
-      <div *ngIf="selectedType === '1'" class="card card-detail">
+      <div
+        *ngIf="selectedType === '1' || selectedType === '5'"
+        class="card card-detail"
+      >
         <h5 class="card-header">
           {{ selectedWeekName }} ရက်အလိုက် စာရင်းချုပ်
         </h5>
@@ -357,7 +369,7 @@
             <thead>
               <tr>
                 <th class="text-center">စဉ်</th>
-                <th>Date</th>
+                <th class="text-center">Date</th>
                 <th class="text-end">Daily</th>
                 <th class="text-end">Total</th>
               </tr>
@@ -365,7 +377,7 @@
             <tbody>
               <tr *ngFor="let day of movieincomeByDay; let i = index">
                 <td class="text-center">{{ i + 1 }}</td>
-                <td></td>
+                <td class="text-center">{{ day.selectedDate }}</td>
                 <td class="text-end">{{ day.TotalIncome }}</td>
                 <td class="text-end">{{ i + 1 }} Day</td>
               </tr>
@@ -637,6 +649,44 @@
               <tr class="footer-row">
                 <td colspan="2" class="text-end">ရုံရှင်</td>
                 <td class="text-end">{{ getincomebygroupTotal(2) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="selectedType === '6'" id="divgroup" class="row mb-5">
+      <div class="card card-detail">
+        <div class="card-body">
+          <table class="table table-hover table-striped table-bordered">
+            <thead>
+              <tr class="group-table">
+                <th class="text-center">နေ့စွဲ</th>
+                <th class="text-center">အကြောင်းအရာ</th>
+                <th class="text-end">သင့်ငွေ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let expense of expenseDetailList; let i = index">
+                <td class="text-center">
+                  @if (expense.toDate) {
+                    {{ expense.fromDate }} - {{ expense.toDate }}
+                  } @else {
+                    {{ expense.fromDate }}
+                  }
+                </td>
+
+                <td>
+                  {{ expense.text }}
+                </td>
+
+                <td class="text-end">
+                  {{ expense.amount | number: "1.0-0" }}
+                </td>
+              </tr>
+              <tr class="footer-row">
+                <td colspan="2" class="text-end">စုစုပေါင်း</td>
+                <td class="text-end">{{ gettotalexpense() }}</td>
               </tr>
             </tbody>
           </table>

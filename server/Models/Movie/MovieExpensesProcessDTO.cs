@@ -12,7 +12,7 @@ namespace server.Models.Movie
 
     public class MovieExpensesGetDTO
     {
-        public string? MovieCD { get; set; }
+        public string? MovieCD { get; set; } = null;
     }
 
     public class MovieExpensesDetailGetDTO

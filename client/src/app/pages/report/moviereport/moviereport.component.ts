@@ -44,6 +44,7 @@ export class MoviereportComponent {
   movieincomeByGroup: any[] = [];
   movieincomeByDay: any[] = [];
   movieincomeByGroupList: any[] = [];
+
   expenseList: any[] = [];
   expenseDetailList: any[] = [];
 
@@ -67,6 +68,7 @@ export class MoviereportComponent {
   selectedToDate: string = '';
   selectedGroup: string = '01';
   selectedExpense: string = '1';
+  selectedExpenseName: string = '';
 
   groupList = [
     { code: '01', name: 'Mingalar' },
@@ -102,7 +104,11 @@ export class MoviereportComponent {
     this.selectedMovieName =
       selectElement.options[selectElement.selectedIndex].text;
 
-    this.getShowPlan();
+    if (this.selectedType === '6') {
+      this.getMovieExpenseList();
+    } else {
+      this.getShowPlan();
+    }
   }
 
   onWeekChange(event: Event): void {
@@ -114,7 +120,6 @@ export class MoviereportComponent {
   }
 
   onTypeChange(event: Event): void {
-    debugger;
     const selectElement = event.target as HTMLSelectElement;
     this.selectedType = selectElement.value;
 
@@ -133,8 +138,11 @@ export class MoviereportComponent {
           this.selectedMovie = this.movieList[0].MovieCD;
           this.selectedMovieName = this.movieList[0].MovieName;
 
-          this.getMovieExpenseList();
-          this.getShowPlan();
+          if (this.selectedType === '6') {
+            this.getMovieExpenseList();
+          } else {
+            this.getShowPlan();
+          }
         }
       },
       error: (error) => {
@@ -156,7 +164,12 @@ export class MoviereportComponent {
       next: (response) => {
         if (response.status) {
           this.expenseList = response.data;
+          if (this.expenseList.length > 0) {
+            this.selectedExpense = this.expenseList[0].ID;
+            this.selectedExpenseName = this.expenseList[0].DateRemark;
 
+            this.getMovieExpenseDetails();
+          }
           this.cdr.detectChanges();
         }
       },
@@ -170,8 +183,42 @@ export class MoviereportComponent {
     });
   }
 
-  getexpensedetails(){
+  getMovieExpenseDetails(): void {
+    const model = {
+      ID: this.selectedExpense.toString(),
+    };
 
+    this.movieservice.getmovieexpensesdetail(model).subscribe({
+      next: (response) => {
+        if (response.status) {
+          const data = response.data;
+
+          if (data.length > 0) {
+            this.expenseDetailList = data.map((item: any) => ({
+              fromDate: this.formatDateStr(item.FromDate),
+              toDate: item.ToDate ? this.formatDateStr(item.ToDate) : '',
+              text: item.Title,
+              amount: item.Amount,
+            }));
+
+            this.sortExpenseList();
+          }
+        }
+      },
+      error: (error) => {
+        const htmlContent = `
+        <p>${error.message || 'An unknown error occurred.'}</p>
+      `;
+
+        this.dialogservice.showMessage('Error', htmlContent);
+      },
+    });
+  }
+
+  sortExpenseList(): void {
+    this.expenseDetailList.sort(
+      (a, b) => new Date(a.fromDate).getTime() - new Date(b.fromDate).getTime(),
+    );
   }
 
   getShowPlan() {
@@ -267,6 +314,16 @@ export class MoviereportComponent {
     return `${day} ${month} ${year}`;
   }
 
+  formatDateStr(date: string): string {
+    const d = new Date(date);
+
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = d.toLocaleString('en-US', { month: 'short' });
+    const year = d.getFullYear();
+
+    return `${day} ${month} ${year}`;
+  }
+
   // Utility function to strip the time part from a date
   stripTime(date: Date): Date {
     return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -282,6 +339,8 @@ export class MoviereportComponent {
         this.selectedDate +
         ' နေ့ ) ' +
         ' ဝင်ငွေ စာရင်း';
+    } else if (this.selectedType === '6') {
+      result = this.selectedExpenseName;
     } else if (this.selectedType === '2') {
       var data = this.movieshowPlanList.find(
         (movie) => movie.WeekNo === this.selectedWeek,
@@ -540,15 +599,25 @@ export class MoviereportComponent {
     const index = this.movieshowPlanDateList.findIndex(
       (date) => date === this.selectedDate,
     );
+
     if (index === 0) return;
+
+    const date = new Date(this.selectedDate);
+    date.setDate(date.getDate() - index);
 
     for (let i = 0; i <= index; i++) {
       const dayTotal = this.getFooterTotal(`Day${i + 1}Total`);
 
       this.movieincomeByDay.push({
-        selectedDate: this.selectedDate,
+        selectedDate: date.toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        }),
         TotalIncome: dayTotal,
       });
+
+      date.setDate(date.getDate() + 1);
     }
   }
 
@@ -592,6 +661,15 @@ export class MoviereportComponent {
     } else if (type === 2) {
       return total ? (total * 0.5).toLocaleString() : '0';
     }
+
+    return total?.toLocaleString();
+  }
+
+  gettotalexpense(): string {
+    const total = this.expenseDetailList?.reduce(
+      (sum, item) => sum + Number(item.amount || 0),
+      0,
+    );
 
     return total?.toLocaleString();
   }
